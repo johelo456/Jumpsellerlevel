@@ -1,0 +1,41 @@
+{
+  "name": "Logo",
+  "icon": "image",
+  "max_usage": null,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [],
+  "options": {
+    "image": {
+      "name": "Image",
+      "type": "image"
+    },
+    "link": {
+      "name": "Link",
+      "type": "link",
+      "default": null
+    },
+    "display_link_image": {
+      "name": "Display link image",
+      "type": "checkbox",
+      "help": "Allows to display the image of the selected link (for products, categories and pages), if it has been added through the administration panel.",
+      "default": true,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_text": {
+      "name": "Link text",
+      "type": "input",
+      "default": "See more",
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_external": {
+      "name": "Enable as external link",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.link != blank }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {}
+}

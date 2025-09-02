@@ -1,0 +1,525 @@
+{
+  "name": "Banners",
+  "icon": "th-large",
+  "help": "For more information about this component and how it works, please visit [this article](/admin/landing?url=support/theme-components/#-banners).",
+  "max_usage": null,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [
+    "home",
+    "product",
+    "category",
+    "page",
+    "page_category",
+    "searchresults",
+    "contactpage",
+    "error",
+    "customer__account",
+    "customer__login"
+  ],
+  "options": {
+    "width": {
+      "name": "Width",
+      "type": "select",
+      "help": "When choosing **Default**, the option defined at **Theme settings > Design > Theme styles > Maximum container width** will be applied.",
+      "default": "default",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Small",
+          "value": "1320px"
+        },
+        {
+          "label": "Medium",
+          "value": "1620px"
+        },
+        {
+          "label": "Large",
+          "value": "1920px"
+        },
+        {
+          "label": "Extra Large",
+          "value": "2220px"
+        },
+        {
+          "label": "Browser width",
+          "value": "100vw"
+        }
+      ]
+    },
+    "columns_desktop": {
+      "name": "Number of columns on desktop",
+      "type": "select",
+      "default": "3",
+      "options": [
+        {
+          "label": "1",
+          "value": "1"
+        },
+        {
+          "label": "2",
+          "value": "2"
+        },
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        }
+      ]
+    },
+    "columns_mobile": {
+      "name": "Number of columns on mobile",
+      "type": "select",
+      "default": "2",
+      "options": [
+        {
+          "label": "1",
+          "value": "1"
+        },
+        {
+          "label": "2",
+          "value": "2"
+        }
+      ]
+    },
+    "spacing": {
+      "name": "Show space between banners",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ options.theme_spacing != 'none' }}"
+    },
+    "display": {
+      "name": "Display type",
+      "type": "select",
+      "default": "carousel",
+      "options": [
+        {
+          "label": "Carousel",
+          "value": "carousel"
+        },
+        {
+          "label": "Grid",
+          "value": "grid"
+        }
+      ]
+    },
+    "group_carousel": {
+      "name": "Carousel options",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ block.options.display == 'carousel' }}"
+    },
+    "autoplay": {
+      "name": "Enable autoplay",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.display == 'carousel' }}"
+    },
+    "autoplay_speed": {
+      "name": "Autoplay speed",
+      "type": "slider",
+      "default": 4000,
+      "min": 1000,
+      "max": 6000,
+      "step": 500,
+      "unit": "ms",
+      "visible_if": "{{ block.options.display == 'carousel' and block.options.autoplay }}"
+    },
+    "autoplay_continuous": {
+      "name": "Enable continuous autoplay",
+      "type": "checkbox",
+      "help": "If enabled, the autoplay transition will be in a continuous loop without stopping. If enabled, the pager and navigation arrows will be hidden.",
+      "default": false,
+      "visible_if": "{{ block.options.display == 'carousel' and block.options.autoplay }}"
+    },
+    "autoplay_speed_mobile": {
+      "name": "Autoplay speed for mobile",
+      "type": "slider",
+      "default": 2000,
+      "min": 1000,
+      "max": 5000,
+      "step": 1000,
+      "unit": "ms",
+      "visible_if": "{{ block.options.display == 'carousel' and block.options.autoplay and block.options.autoplay_continuous }}"
+    },
+    "show_arrows": {
+      "name": "Show arrows",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.display == 'carousel' }}"
+    },
+    "show_arrows_hover": {
+      "name": "Show arrows on hover",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.display == 'carousel' and block.options.show_arrows }}"
+    },
+    "show_dots": {
+      "name": "Show dots",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.display == 'carousel' }}"
+    },
+    "group_content": {
+      "name": "Content options",
+      "type": "heading",
+      "default": false
+    },
+    "show_content": {
+      "name": "Show Banners Content",
+      "type": "checkbox",
+      "default": true
+    },
+    "ratio": {
+      "name": "Image ratio",
+      "type": "select",
+      "default": "square",
+      "options": [
+        {
+          "label": "Landscape",
+          "value": "landscape"
+        },
+        {
+          "label": "Portrait",
+          "value": "portrait"
+        },
+        {
+          "label": "Rectangular",
+          "value": "rectangular"
+        },
+        {
+          "label": "Square",
+          "value": "square"
+        }
+      ],
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "border": {
+      "name": "Enable inner border",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "content_heading_titles": {
+      "name": "Title options",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "title_size": {
+      "name": "Titles size",
+      "type": "select",
+      "default": "medium",
+      "options": [
+        {
+          "label": "Small",
+          "value": "small"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Large",
+          "value": "large"
+        },
+        {
+          "label": "Extra Large",
+          "value": "extra-large"
+        },
+        {
+          "label": "Custom",
+          "value": "custom"
+        }
+      ],
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "title_size_desktop": {
+      "name": "Title size (desktop)",
+      "type": "slider",
+      "default": 32,
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content and block.options.title_size == 'custom' }}"
+    },
+    "title_size_mobile": {
+      "name": "Title size (mobile)",
+      "type": "slider",
+      "default": 24,
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content and block.options.title_size == 'custom' }}"
+    },
+    "title_weight": {
+      "name": "Titles weight",
+      "type": "slider",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "unit": "",
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "title_spacing": {
+      "name": "Titles letter spacing",
+      "type": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "title_uppercase": {
+      "name": "Show titles in all caps",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "content_heading_subtitles": {
+      "name": "Subtitle options",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "subtitle_size": {
+      "name": "Subtitle size",
+      "type": "select",
+      "help": "Size for all the subtitles of the component. By choosing `Automatic` they will adapt to 40% of the titles size on desktop devices and 30% on mobile.",
+      "default": "auto",
+      "options": [
+        {
+          "label": "Automatic",
+          "value": "auto"
+        },
+        {
+          "label": "Custom",
+          "value": "custom"
+        }
+      ],
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "subtitle_size_desktop": {
+      "name": "Subtitles size (desktop)",
+      "type": "slider",
+      "default": 13,
+      "min": 5,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content and block.options.subtitle_size == 'custom' }}"
+    },
+    "subtitle_size_mobile": {
+      "name": "Subtitles size (mobile)",
+      "type": "slider",
+      "default": 7,
+      "min": 5,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content and block.options.subtitle_size == 'custom' }}"
+    },
+    "subtitle_weight": {
+      "name": "Subtitles weight",
+      "type": "slider",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "unit": "",
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "subtitle_spacing": {
+      "name": "Subtitles letter spacing",
+      "type": "slider",
+      "help": "Allows to define the space between letters for all Subtitles in the component.",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "subtitle_uppercase": {
+      "name": "Show subtitles in all caps",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.show_content }}"
+    },
+    "group_heading": {
+      "name": "Heading options",
+      "type": "heading",
+      "default": false
+    },
+    "heading": {
+      "name": "Enable heading",
+      "type": "checkbox",
+      "default": false
+    },
+    "heading_subtitle": {
+      "name": "Subtitle",
+      "type": "input",
+      "default": "",
+      "placeholder": "Add a subtitle to your banners",
+      "visible_if": "{{ block.options.heading }}"
+    },
+    "heading_title": {
+      "name": "Title",
+      "type": "input",
+      "default": "Section title",
+      "visible_if": "{{ block.options.heading }}"
+    },
+    "heading_description": {
+      "name": "Description",
+      "type": "text",
+      "default": "",
+      "placeholder": "Add a description for the header of your banner",
+      "visible_if": "{{ block.options.heading }}"
+    },
+    "heading_link": {
+      "name": "Link",
+      "type": "link",
+      "default": null,
+      "visible_if": "{{ block.options.heading }}"
+    },
+    "heading_link_text": {
+      "name": "Link text",
+      "type": "input",
+      "default": "Read more",
+      "visible_if": "{{ block.options.heading and block.options.heading_link != blank }}"
+    },
+    "group_appearance": {
+      "name": "Appearance",
+      "type": "heading",
+      "default": false
+    },
+    "margin_top": {
+      "name": "Top margin",
+      "type": "slider",
+      "default": 48,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "margin_bottom": {
+      "name": "Bottom margin",
+      "type": "slider",
+      "default": 48,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "default",
+      "pack": "color"
+    },
+    "animate": {
+      "name": "Customize animation options",
+      "type": "checkbox",
+      "help": "Allows to override the animation options defined at **Theme settings > Design > Enable theme animations**.",
+      "default": false
+    },
+    "animate_type": {
+      "name": "Animation type",
+      "type": "select",
+      "default": "fade-up",
+      "options": [
+        {
+          "label": "From down",
+          "value": "fade-up"
+        },
+        {
+          "label": "From up",
+          "value": "fade-down"
+        },
+        {
+          "label": "From left",
+          "value": "fade-right"
+        },
+        {
+          "label": "From right",
+          "value": "fade-left"
+        },
+        {
+          "label": "Zoom in",
+          "value": "zoom-in"
+        },
+        {
+          "label": "Zoom out",
+          "value": "zoom-out"
+        }
+      ],
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_repeat": {
+      "name": "Do the animation once",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_delay": {
+      "name": "Animation delay",
+      "type": "slider",
+      "default": 50,
+      "min": 0,
+      "max": 300,
+      "step": 50,
+      "unit": "ms",
+      "visible_if": "{{ block.options.animate }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {
+    "banners": {
+      "type": "banner",
+      "multiple": true
+    }
+  },
+  "presets": [
+    {
+      "name": "Banners",
+      "category": "Media",
+      "children": [
+        {
+          "options": {
+            "title": "Add your banners"
+          },
+          "property": "banners"
+        },
+        {
+          "options": {
+            "title": "Add your banners"
+          },
+          "property": "banners"
+        },
+        {
+          "options": {
+            "title": "Add your banners"
+          },
+          "property": "banners"
+        },
+        {
+          "options": {
+            "title": "Add your banners"
+          },
+          "property": "banners"
+        }
+      ]
+    }
+  ]
+}

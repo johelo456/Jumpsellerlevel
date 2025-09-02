@@ -1,0 +1,259 @@
+{
+  "name": "Video Player",
+  "icon": "clapperboard-play",
+  "max_usage": null,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [
+    "home",
+    "product",
+    "category",
+    "page",
+    "page_category",
+    "searchresults",
+    "contactpage",
+    "error",
+    "customer__login"
+  ],
+  "options": {
+    "src": {
+      "name": "Video source URL",
+      "type": "input",
+      "help": "Paste a URL to a video file or a YouTube link.",
+      "default": ""
+    },
+    "controls": {
+      "name": "Controls",
+      "type": "checkbox",
+      "help": "Whether video controls should be displayed.",
+      "default": true,
+      "visible_if": "{{ block.options.src != blank }}"
+    },
+    "autoplay": {
+      "name": "Autoplay",
+      "type": "checkbox",
+      "help": "Whether video should start playing automatically.",
+      "default": true,
+      "visible_if": "{{ block.options.src != blank }}"
+    },
+    "muted": {
+      "name": "Muted",
+      "type": "checkbox",
+      "help": "Whether video should start with no audio.",
+      "default": false,
+      "visible_if": "{{ block.options.src != blank }}"
+    },
+    "loop": {
+      "name": "Loop",
+      "type": "checkbox",
+      "help": "Whether video should loop.",
+      "default": true,
+      "visible_if": "{{ block.options.src != blank }}"
+    },
+    "ratio": {
+      "name": "Video ratio",
+      "type": "select",
+      "help": "Allows to define the dimension for the video.",
+      "default": "landscape",
+      "options": [
+        {
+          "label": "Landscape",
+          "value": "landscape"
+        },
+        {
+          "label": "Portrait",
+          "value": "portrait"
+        },
+        {
+          "label": "Rectangular",
+          "value": "rectangular"
+        },
+        {
+          "label": "Square",
+          "value": "square"
+        }
+      ]
+    },
+    "enable_inner_width": {
+      "name": "Adjust Video width",
+      "type": "checkbox",
+      "default": false
+    },
+    "inner_width": {
+      "name": "Width",
+      "type": "select",
+      "default": "large",
+      "options": [
+        {
+          "label": "Small",
+          "value": "small"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Large",
+          "value": "large"
+        }
+      ],
+      "visible_if": "{{ block.options.enable_inner_width }}"
+    },
+    "content_alignment_x": {
+      "name": "Horizontal position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ block.options.enable_inner_width }}"
+    },
+    "group_appearance": {
+      "name": "Appearance",
+      "type": "heading",
+      "default": false
+    },
+    "width": {
+      "name": "Width",
+      "type": "select",
+      "help": "When choosing **Default**, the option defined at **Theme settings > Design > Theme styles > Maximum container width** will be applied.",
+      "default": "default",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Small",
+          "value": "1320px"
+        },
+        {
+          "label": "Medium",
+          "value": "1620px"
+        },
+        {
+          "label": "Large",
+          "value": "1920px"
+        },
+        {
+          "label": "Extra Large",
+          "value": "2220px"
+        },
+        {
+          "label": "Browser width",
+          "value": "100vw"
+        }
+      ]
+    },
+    "spacing": {
+      "name": "Show left and right space",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ options.theme_spacing != 'none' }}"
+    },
+    "corners": {
+      "name": "Show rounded corners",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ options.theme_corners_style != 'rectangular' }}"
+    },
+    "margin_top": {
+      "name": "Top margin",
+      "type": "slider",
+      "default": 32,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "margin_bottom": {
+      "name": "Bottom margin",
+      "type": "slider",
+      "default": 32,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "default",
+      "pack": "color"
+    },
+    "animate": {
+      "name": "Customize animation options",
+      "type": "checkbox",
+      "help": "Allows to override the animation options defined at **Theme settings > Design > Enable theme animations**.",
+      "default": false
+    },
+    "animate_type": {
+      "name": "Animation type",
+      "type": "select",
+      "default": "fade-up",
+      "options": [
+        {
+          "label": "From down",
+          "value": "fade-up"
+        },
+        {
+          "label": "From up",
+          "value": "fade-down"
+        },
+        {
+          "label": "From left",
+          "value": "fade-right"
+        },
+        {
+          "label": "From right",
+          "value": "fade-left"
+        },
+        {
+          "label": "Zoom in",
+          "value": "zoom-in"
+        },
+        {
+          "label": "Zoom out",
+          "value": "zoom-out"
+        }
+      ],
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_repeat": {
+      "name": "Do the animation once",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_delay": {
+      "name": "Animation delay",
+      "type": "slider",
+      "default": 50,
+      "min": 0,
+      "max": 300,
+      "step": 50,
+      "unit": "ms",
+      "visible_if": "{{ block.options.animate }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {},
+  "presets": [
+    {
+      "name": "Video Player",
+      "category": "Media"
+    }
+  ]
+}

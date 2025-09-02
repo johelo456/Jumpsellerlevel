@@ -1,0 +1,347 @@
+{
+  "name": "Media with text",
+  "icon": "photo-film",
+  "help": "For more information about this component and how it works, please visit [this article](/admin/landing?url=support/theme-components/#-media-with-text).",
+  "max_usage": null,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [
+    "home",
+    "product",
+    "category",
+    "page",
+    "page_category",
+    "searchresults",
+    "contactpage",
+    "error",
+    "customer__account",
+    "customer__login"
+  ],
+  "options": {
+    "columns": {
+      "name": "Columns order",
+      "type": "select",
+      "help": "Allows to define the order of the Media and Content columns.",
+      "default": "media-content",
+      "options": [
+        {
+          "label": "Content / Media",
+          "value": "content-media"
+        },
+        {
+          "label": "Media / Content",
+          "value": "media-content"
+        }
+      ]
+    },
+    "columns_mobile": {
+      "name": "Respect columns order on Mobile",
+      "type": "checkbox",
+      "help": "If disabled, the image will always position before the content on Mobile devices.",
+      "default": false,
+      "visible_if": "{{ block.options.columns == 'content-media' }}"
+    },
+    "group_media": {
+      "name": "Media options",
+      "type": "heading",
+      "default": false
+    },
+    "media_type": {
+      "name": "Media type",
+      "type": "select",
+      "default": "image",
+      "options": [
+        {
+          "label": "Image",
+          "value": "image"
+        },
+        {
+          "label": "Embed video",
+          "value": "video"
+        },
+        {
+          "label": "Video URL",
+          "value": "src"
+        }
+      ]
+    },
+    "image_desktop": {
+      "name": "Image",
+      "type": "image",
+      "help": "Minimum recommended width: 715px.",
+      "visible_if": "{{ block.options.media_type == 'image' }}"
+    },
+    "image_mobile": {
+      "name": "Image (mobile)",
+      "type": "image",
+      "help": "Minimum recommended width: 527px.",
+      "visible_if": "{{ block.options.media_type == 'image' and block.options.image_desktop.url != blank }}"
+    },
+    "video": {
+      "name": "Embed video code",
+      "type": "video",
+      "help": "Allows to add a 'YouTube' or 'Vimeo' video. If added, there's no need to upload any of the images above.",
+      "default": "",
+      "visible_if": "{{ block.options.media_type == 'video' }}"
+    },
+    "src": {
+      "name": "Video source URL",
+      "type": "input",
+      "help": "Paste a URL to a video file or a YouTube link.",
+      "default": "",
+      "visible_if": "{{ block.options.media_type == 'src' }}"
+    },
+    "ratio": {
+      "name": "Video ratio",
+      "type": "select",
+      "help": "Allows to define the dimension for the video.",
+      "default": "landscape",
+      "options": [
+        {
+          "label": "Landscape",
+          "value": "landscape"
+        },
+        {
+          "label": "Rectangular",
+          "value": "rectangular"
+        }
+      ],
+      "visible_if": "{{ 'video src' contains block.options.media_type }}"
+    },
+    "controls": {
+      "name": "Controls",
+      "type": "checkbox",
+      "help": "Whether video controls should be displayed.",
+      "default": true,
+      "visible_if": "{{ block.options.media_type == 'src' and block.options.src != blank }}"
+    },
+    "autoplay": {
+      "name": "Autoplay",
+      "type": "checkbox",
+      "help": "Whether video should start playing automatically.",
+      "default": true,
+      "visible_if": "{{ block.options.media_type == 'src' and block.options.src != blank }}"
+    },
+    "muted": {
+      "name": "Muted",
+      "type": "checkbox",
+      "help": "Whether video should start with no audio.",
+      "default": false,
+      "visible_if": "{{ block.options.media_type == 'src' and block.options.src != blank }}"
+    },
+    "loop": {
+      "name": "Loop",
+      "type": "checkbox",
+      "help": "Whether video should loop.",
+      "default": true,
+      "visible_if": "{{ block.options.media_type == 'src' and block.options.src != blank }}"
+    },
+    "group_content": {
+      "name": "Content options",
+      "type": "heading",
+      "default": false
+    },
+    "align_desktop": {
+      "name": "Content desktop alignment",
+      "type": "select",
+      "default": "text-md-start",
+      "options": [
+        {
+          "label": "Left",
+          "value": "text-md-start"
+        },
+        {
+          "label": "Center",
+          "value": "text-md-center"
+        },
+        {
+          "label": "Right",
+          "value": "text-md-end"
+        }
+      ]
+    },
+    "align_mobile": {
+      "name": "Content mobile alignment",
+      "type": "select",
+      "default": "text-start",
+      "options": [
+        {
+          "label": "Left",
+          "value": "text-start"
+        },
+        {
+          "label": "Center",
+          "value": "text-center"
+        },
+        {
+          "label": "Right",
+          "value": "text-end"
+        }
+      ]
+    },
+    "content_alignment_y": {
+      "name": "Vertical desktop position",
+      "type": "select",
+      "help": "Allows to define the vertical position between the component Media and Content.",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "end"
+        }
+      ]
+    },
+    "subtitle": {
+      "name": "Subtitle",
+      "type": "input",
+      "default": "",
+      "placeholder": "Add a subtitle to your content"
+    },
+    "title": {
+      "name": "Title",
+      "type": "input",
+      "default": "Section title"
+    },
+    "text": {
+      "name": "Text",
+      "type": "text",
+      "default": "You can use this section to describe a store feature, an article or a product."
+    },
+    "link": {
+      "name": "Link button",
+      "type": "link",
+      "default": null
+    },
+    "display_link_image": {
+      "name": "Display link image",
+      "type": "checkbox",
+      "help": "Allows to display the image of the selected link (for products, categories and pages), if it has been added through the administration panel.",
+      "default": true,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_text": {
+      "name": "Link text",
+      "type": "input",
+      "default": "Read more",
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_outline": {
+      "name": "Apply outline button style",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_arrow": {
+      "name": "Show arrow in button",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_external": {
+      "name": "Enable as external link",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "group_appearance": {
+      "name": "Appearance",
+      "type": "heading",
+      "default": false
+    },
+    "margin_top": {
+      "name": "Top margin",
+      "type": "slider",
+      "default": 48,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "margin_bottom": {
+      "name": "Bottom margin",
+      "type": "slider",
+      "default": 48,
+      "min": 0,
+      "max": 80,
+      "step": 8,
+      "unit": "px"
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "default",
+      "pack": "color"
+    },
+    "animate": {
+      "name": "Customize animation options",
+      "type": "checkbox",
+      "help": "Allows to override the animation options defined at **Theme settings > Design > Enable theme animations**.",
+      "default": false
+    },
+    "animate_type": {
+      "name": "Animation type",
+      "type": "select",
+      "default": "fade-up",
+      "options": [
+        {
+          "label": "From down",
+          "value": "fade-up"
+        },
+        {
+          "label": "From up",
+          "value": "fade-down"
+        },
+        {
+          "label": "From left",
+          "value": "fade-right"
+        },
+        {
+          "label": "From right",
+          "value": "fade-left"
+        },
+        {
+          "label": "Zoom in",
+          "value": "zoom-in"
+        },
+        {
+          "label": "Zoom out",
+          "value": "zoom-out"
+        }
+      ],
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_repeat": {
+      "name": "Do the animation once",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.animate }}"
+    },
+    "animate_delay": {
+      "name": "Animation delay",
+      "type": "slider",
+      "default": 50,
+      "min": 0,
+      "max": 300,
+      "step": 50,
+      "unit": "ms",
+      "visible_if": "{{ block.options.animate }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {},
+  "presets": [
+    {
+      "name": "Media with text",
+      "category": "Media"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{% assign section_id = 'theme-section-' | append: component.id %}
+
+{% assign section_width = component.options.width | replace: 'default', options.theme_width %}
+
+{% assign display_option = component.options.display %}
+{% assign has_content = component.options.show_content %}
+
+{% assign data_spacing = component.options.spacing %}
+{% if options.theme_spacing == 'none' %}
+  {% assign data_spacing = false %}
+{% endif %}
+
+{% case component.options.columns_mobile %}
+  {% when 1 %}
+    {% assign class_mobile = 'col-12' %}
+  {% when 2 %}
+    {% if has_content %}
+      {% assign class_mobile = 'col-xs-12 col-6' %}
+    {% else %}
+      {% assign class_mobile = 'col-6' %}
+    {% endif %}
+{% endcase %}
+
+{% if has_content %}
+  {% assign sw_autoheight = 'false' %}
+{% else %}
+  {% assign sw_autoheight = 'true' %}
+{% endif %}
+
+{% case component.options.columns_desktop %}
+  {% when 1 %}
+    {% assign class_desktop = 'col-md-12' %}
+  {% when 2 %}
+    {% assign class_desktop = 'col-md-6' %}
+  {% when 3 %}
+    {% assign class_desktop = 'col-md-4' %}
+  {% when 4 %}
+    {% assign class_desktop = 'col-md-6 col-lg-3' %}
+{% endcase %}
+
+{% capture sw_content %}
+  {% for banner in component.subcomponents.banners %}
+    {% render 'components/banner', banner: banner, banner_display: display_option, banner_content: has_content, class_mobile: class_mobile, class_desktop: class_desktop, block_index: forloop.index %}
+  {% endfor %}
+{% endcapture %}
+
+{%- capture sw_columns -%}
+  sw-columns-desktop="{{ component.options.columns_desktop }}" sw-columns-mobile="{{ component.options.columns_mobile }}" sw-columns-mobile-small="{% if has_content == false %}{{ component.options.columns_mobile }}{% else %}1{% endif %}"
+{%- endcapture -%}
+
+{% assign heading_subtitle = component.options.heading_subtitle %}
+{% assign heading_title = component.options.heading_title %}
+{% assign heading_description = component.options.heading_description %}
+{% assign heading_link = component.options.heading_link %}
+{% capture heading_link_text_default %}{% t "Read more" %}{% endcapture %}
+{% assign heading_link_text = component.options.heading_link_text | default: heading_link_text_default %}
+
+<style>
+  #{{ section_id }} {
+    --theme-max-width: {{ section_width }};
+    --section-margin-top: {{ component.options.margin_top }}px;
+    --section-margin-bottom: {{ component.options.margin_bottom }}px;
+    {% if has_content %}
+      {% assign title_size_desktop = component.options.title_size_desktop | append: 'px' %}
+      {% assign title_size_mobile = component.options.title_size_mobile | append: 'px' %}
+
+      {% if component.options.title_size == 'custom' %}
+        --banner-title-size-desktop: {{ title_size_desktop }};
+        --banner-title-size-mobile: {{ title_size_mobile }};
+      {% else %}
+        --banner-title-size-desktop: var(--title-size-{{ component.options.title_size }}-desktop);
+        --banner-title-size-mobile: var(--title-size-{{ component.options.title_size }}-mobile);
+      {% endif %}
+      --banner-title-weight: {{ component.options.title_weight }};
+      --banner-title-spacing: {{ component.options.title_spacing }}px;
+      --banner-title-text-transform: {% if component.options.title_uppercase %}uppercase{% else %}initial{% endif %};
+      {% case component.options.subtitle_size %}
+        {% when 'custom' %}
+          --banner-subtitle-size-desktop: {{ component.options.subtitle_size_desktop }}px;
+          --banner-subtitle-size-mobile: {{ component.options.subtitle_size_mobile }}px;
+        {% else %}
+          {% if component.options.title_size == 'custom' %}
+            --banner-subtitle-size-desktop: calc({{ title_size_desktop }} * var(--subtitle-size-desktop-number));
+            --banner-subtitle-size-mobile: calc({{ title_size_mobile }} * var(--subtitle-size-mobile-number));
+          {% else %}
+            --banner-subtitle-size-desktop: calc(var(--title-size-{{ component.options.title_size }}-desktop) * var(--subtitle-size-desktop-number));
+            --banner-subtitle-size-mobile: calc(var(--title-size-{{ component.options.title_size }}-mobile) * var(--subtitle-size-mobile-number));
+          {% endif %}
+      {% endcase %}
+      --banner-subtitle-weight: {{ component.options.subtitle_weight }};
+      --banner-subtitle-spacing: {{ component.options.subtitle_spacing }}px;
+      --banner-subtitle-text-transform: {% if component.options.subtitle_uppercase %}uppercase{% else %}initial{% endif %};
+    {% endif %}
+  }
+</style>
+
+<section id="{{ section_id }}" class="container-fluid theme-section" data-bundle-color="{{ component.options.bundle_color }}" {{ component.attributes }}>
+  <div class="container container--adjust theme-section__container">
+    {% render 'component_heading', subtitle: heading_subtitle, title: heading_title, description: heading_description, link: heading_link, link_text: heading_link_text %}
+
+    <div
+      class="row theme-section__content"
+      data-spacing="{{ data_spacing }}"
+    >
+      {% if display_option == 'carousel' %}
+        {% render 'component_swiper', sw_layout: 'banners', sw_content: sw_content, sw_columns: sw_columns, sw_autoheight: sw_autoheight %}
+      {% else %}
+        {{ sw_content }}
+      {% endif %}
+    </div>
+  </div>
+</section>

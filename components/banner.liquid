@@ -1,0 +1,112 @@
+{% assign banner_id = 'banner-block-' | append: banner.id %}
+
+{% if banner_content %}
+  {% assign image_class = 'w-100 position-relative d-block z-1 h-100 trsn banner-block__image' %}
+{% else %}
+  {% assign image_class = 'banner-block__image' %}
+{% endif %}
+
+{% assign image_desktop = banner.options.image_desktop.url %}
+{% assign image_desktop_alt = banner.options.image_desktop.alt %}
+{% assign image_mobile = banner.options.image_mobile.url %}
+{% assign image_mobile_alt = banner.options.image_mobile.alt %}
+
+{% assign link = banner.options.link %}
+{% capture link_text_default %}{% t "Read more" %}{% endcapture %}
+{% assign link_text = banner.options.link_text | default: link_text_default %}
+{% assign link_external = banner.options.link_external %}
+{% assign link_image = link.image %}
+{% assign link_image_display = banner.options.display_link_image %}
+{% assign link_image_alt = link_text | default: banner.options.title | escape %}
+
+{% capture banner_image %}
+  {% if image_desktop != blank and image_mobile != blank %}
+    <picture class="{% if banner_content %}position-relative d-block z-1{% endif %} h-100 w-100 d-block">
+      <source media="screen and (min-width: 576px)" srcset="{{ image_desktop }}">
+      <source media="screen and (max-width: 575px)" srcset="{{ image_mobile }}">
+      <img class="{{ image_class }}" src="{{ image_desktop }}" alt="{{ image_desktop_alt | default: image_mobile_alt | default: banner.options.title | escape }}" {{ banner.options.image_desktop.attributes.width_and_height }} loading="lazy">
+    </picture>
+  {% elsif image_desktop != blank %}
+    <img class="{{ image_class }}" src="{{ image_desktop }}" alt="{{ image_desktop_alt | default: banner.options.title | escape }}" {{ banner.options.image_desktop.attributes.width_and_height }} loading="lazy">
+  {% elsif link != blank and link_image_display and link_image %}
+    <img class="{{ image_class }}" src="{{ link_image.url }}" alt="{{ link_image_alt }}" {{ link_image.attributes.width_and_height }} loading="lazy">
+  {% else %}
+    <div class="theme-image-placeholder{% if banner_content %} theme-image-placeholder--no-icon{% endif %}"></div>
+  {% endif %}
+{% endcapture %}
+
+<div
+  class="theme-block {% if banner_display == 'carousel' %}swiper-slide{% else %}{{ class_mobile }} {{ class_desktop }}{% endif %} banner-block"
+  {% if options.theme_animate %}
+    data-aos-once="{% if component.options.animate %}{{ component.options.animate_repeat }}{% else %}{{ options.theme_animate_repeat }}{% endif %}"
+    data-aos="{% if component.options.animate %}{{ component.options.animate_type }}{% else %}{{ options.theme_animate_type }}{% endif %}"
+    data-aos-delay="{% if component.options.animate %}{{ component.options.animate_delay | times: block_index }}{% else %}{{ options.theme_animate_delay | times: block_index }}{% endif %}"
+  {% endif %}
+>
+  {% if banner_content %}
+    <style>
+      #{{ banner_id }} {
+        --banner-block-position-y-desktop: {{ banner.options.content_alignment_y_desktop }};
+        --banner-block-position-y-mobile: {{ banner.options.content_alignment_y_mobile }};
+        --banner-block-position-x-desktop: {{ banner.options.content_alignment_x_desktop }};
+        --banner-block-position-x-mobile: {{ banner.options.content_alignment_x_mobile }};
+        --banner-block-alignment-desktop: {{ banner.options.content_alignment_x_desktop }};
+        --banner-block-alignment-mobile: {{ banner.options.content_alignment_x_mobile }};
+        --theme-image-position-desktop: {{ banner.options.content_alignment_x_image_desktop }} {{ banner.options.content_alignment_y_image_desktop }};
+        --theme-image-position-mobile: {{ banner.options.content_alignment_x_image_mobile }} {{ banner.options.content_alignment_y_image_mobile }};
+        --theme-overlay-opacity: {{ banner.options.image_overlay | divided_by: 100.00 }};
+      }
+    </style>
+  {% endif %}
+
+  <div
+    id="{{ banner_id }}"
+    class="banner-block__wrapper{% if banner_content %} aspect-ratio-{{ component.options.ratio }}{% endif %}"
+    {% if banner_content %}
+      data-bundle-color="{{ banner.options.bundle_color }}"
+    {% endif %}
+    {{ banner.attributes }}
+  >
+    {% render 'theme_hover_link', link: link, link_text: link_text, link_external: link_external %}
+
+    {% if banner_content %}
+      {% if component.options.border %}
+        <div class="theme-section__inner-border"></div>
+      {% endif %}
+
+      <div class="{% if component.options.ratio == 'landscape' %}position-relative{% else %}position-absolute{% endif %} banner-block__content">
+        <div class="theme-section__subtitle check-empty" {{ banner.attributes.textfield.subtitle }}>
+          {{- banner.options.subtitle -}}
+        </div>
+
+        <div class="theme-section__title check-empty" {{ banner.attributes.textfield.title }}>
+          {{- banner.options.title -}}
+        </div>
+
+        {% if link != blank and banner.options.link_button %}
+          <a
+            href="{{ link }}"
+            class="button{% if banner.options.link_button_as_text %} button--text{% else %} button--style button--main{% endif %}{% if banner.options.link_outline %} button--bordered{% endif %} theme-section__button"
+            title="{{ link_text }}"
+            {% if link_external %}
+              target="_blank"
+            {% endif %}
+            data-button-size="{{ component.options.title_size }}"
+          >
+            <span {{ banner.attributes.textfield.link_text }}>
+              {{- link_text -}}
+            </span>
+            {%- if banner.options.link_arrow %} <i class="ph ph-arrow-right"></i>{% endif %}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="banner-block__media aspect-ratio-{{ component.options.ratio }}">
+        <div class="theme-section__overlay"></div>
+        {{ banner_image }}
+      </div>
+    {% else %}
+      {{ banner_image }}
+    {% endif %}
+  </div>
+</div>

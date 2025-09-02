@@ -1,0 +1,149 @@
+{
+  "name": "Grid block",
+  "icon": "square",
+  "max_usage": 7,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [],
+  "options": {
+    "title": {
+      "name": "Title",
+      "type": "input",
+      "default": "Block title",
+      "visible_if": "{{ component.options.show_titles }}"
+    },
+    "link": {
+      "name": "Link",
+      "type": "link",
+      "default": null
+    },
+    "link_text": {
+      "name": "Link text",
+      "type": "input",
+      "help": "This text will only be visible when users hover over the block image.",
+      "default": "Read more",
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_external": {
+      "name": "Enable as external link",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_arrow": {
+      "name": "Show arrow in title",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "group_image": {
+      "name": "Image options",
+      "type": "heading",
+      "default": false
+    },
+    "image_desktop": {
+      "name": "Custom image",
+      "type": "image"
+    },
+    "image_mobile": {
+      "name": "Custom image (mobile)",
+      "type": "image",
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_heading_image_desktop": {
+      "name": "Desktop",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_x_image_desktop": {
+      "name": "Horizontal image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_y_image_desktop": {
+      "name": "Vertical image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "top"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "bottom"
+        }
+      ],
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_heading_image_mobile": {
+      "name": "Mobile",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_x_image_mobile": {
+      "name": "Horizontal image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_y_image_mobile": {
+      "name": "Vertical image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "top"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "bottom"
+        }
+      ],
+      "visible_if": "{{ block.options.image_desktop.url != blank }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {}
+}

@@ -1,0 +1,1897 @@
+{
+  "header": {
+    "type": "header",
+    "placement": "top",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "version": "v1",
+      "width": "default",
+      "fixed": true,
+      "overlap": false,
+      "overlap_opacity": 60,
+      "floating": false,
+      "floating_shadow": 25,
+      "floating_toolbar": false,
+      "floating_toolbar_position": "right",
+      "logo": {
+        "url": "",
+        "alt": ""
+      },
+      "logo_mobile": {
+        "url": "",
+        "alt": ""
+      },
+      "logo_height": 50,
+      "logo_height_mobile": 40,
+      "categories": false,
+      "categories_display": "both",
+      "categories_title": "Categorías",
+      "categories_icon": "ph ph-squares-four",
+      "menu_font_size_desktop": 14,
+      "menu_font_size_mobile": 16,
+      "menu_uppercase": false,
+      "menu_weight": 400,
+      "menu_buttons": false,
+      "menu_buttons_type": "secondary",
+      "items_font_size_desktop": 13,
+      "items_font_size_mobile": 16,
+      "items_border": false,
+      "items_uppercase": false,
+      "items_buttons": false,
+      "items_buttons_type": "main",
+      "items_weight": 400,
+      "border": false,
+      "actions_position": "logo-area",
+      "show_social": false,
+      "bundle_color": "default"
+    },
+    "children": [
+      {
+        "property": "header-menu",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "width": "grid",
+          "border": false,
+          "spacing": false,
+          "content_alignment_x": "center",
+          "custom_bundle_color": false,
+          "bundle_color": "system-2",
+          "event": "hover",
+          "submenu": "megamenu",
+          "submenu_image": true,
+          "submenu_image_ratio": "landscape",
+          "submenu_view_all": true
+        },
+        "children": []
+      },
+      {
+        "property": "top-bar",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "width": "grid",
+          "fixed": true,
+          "autoplay": true,
+          "autoplay_speed": 3000,
+          "autoplay_continuous": false,
+          "autoplay_speed_mobile": 2000,
+          "bundle_color": "system-1"
+        },
+        "children": [
+          {
+            "property": "top-bar-slides",
+            "identifier": "",
+            "visibility": true,
+            "options": {
+              "icon": "",
+              "text": "Este es el texto del slide",
+              "link": "/",
+              "link_text": "Leer más",
+              "link_external": false
+            },
+            "children": []
+          },
+          {
+            "property": "top-bar-slides",
+            "identifier": "",
+            "visibility": true,
+            "options": {
+              "icon": "",
+              "text": "Este es el texto del slide",
+              "link": "/",
+              "link_text": "Leer más",
+              "link_external": false
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "type": "footer",
+    "placement": "bottom",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "align_desktop": "text-md-start",
+      "align_mobile": "text-start",
+      "scroll": false,
+      "scroll_position": "start",
+      "scroll_icon": "ph ph-arrow-up",
+      "scroll_text": "Volver arriba",
+      "scroll_uppercase": true,
+      "store_payments": true,
+      "store_payments_options": false,
+      "partners": [],
+      "titles_uppercase": false,
+      "titles_underline": false,
+      "bundle_color": "system-2"
+    },
+    "children": [
+      {
+        "property": "footer-about",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "column_width": "auto",
+          "logo": {
+            "url": "",
+            "alt": ""
+          },
+          "logo_height": 50,
+          "description": "",
+          "social": true
+        },
+        "children": []
+      },
+      {
+        "property": "footer-menu-1",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "column_width": "auto",
+          "title": "Categorías"
+        },
+        "children": []
+      },
+      {
+        "property": "footer-menu-2",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "column_width": "auto",
+          "title": "Información"
+        },
+        "children": []
+      },
+      {
+        "property": "footer-contact-information",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "column_width": "auto",
+          "title": "Contáctanos",
+          "show_email": false,
+          "email_type": "contact",
+          "show_whatsapp": true,
+          "show_phone": true,
+          "show_address": true
+        },
+        "children": []
+      }
+    ]
+  },
+  "slider": {
+    "type": "slider",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "spacing": false,
+      "corners": true,
+      "autoplay": true,
+      "autoplay_speed": 3000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "custom_nav_color": false,
+      "nav_color": "#FFFFFF",
+      "show_content": true,
+      "height": "medium",
+      "zoom": false,
+      "enable_icons": false,
+      "icon_size": "medium",
+      "title_size": "extra-large",
+      "title_size_desktop": 48,
+      "title_size_mobile": 36,
+      "title_weight": 300,
+      "title_spacing": 0,
+      "title_uppercase": false,
+      "subtitle_size": "custom",
+      "subtitle_size_desktop": 14,
+      "subtitle_size_mobile": 11,
+      "subtitle_weight": 400,
+      "subtitle_spacing": 2,
+      "subtitle_uppercase": true,
+      "description_size": "medium",
+      "description_size_desktop": 16,
+      "description_size_mobile": 14,
+      "margin_top": 0,
+      "margin_bottom": 0,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": [
+      {
+        "property": "slides",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-info",
+          "subtitle": "Elegancia sin esfuerzo",
+          "title": "Descubre nuestros elegantes blazers para mujer",
+          "description": "",
+          "content_image_desktop": {
+            "url": "",
+            "alt": ""
+          },
+          "content_image_desktop_size": "90",
+          "content_image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "columns": "content-media",
+          "content_width": 60,
+          "media_type": "image",
+          "image_desktop": {
+            "alt": "",
+            "path": "slide-simple-clothes-01-d.webp"
+          },
+          "image_mobile": {
+            "alt": "",
+            "path": "slide-simple-clothes-01-m.webp"
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center",
+          "video_desktop": "",
+          "video_mobile": "",
+          "image_overlay": 50,
+          "link": "/",
+          "display_link_image": true,
+          "link_text": "Comprar Blazers ahora",
+          "link_external": false,
+          "link_button": true,
+          "link_outline": false,
+          "link_arrow": true,
+          "align_desktop": "text-md-end",
+          "content_alignment_x_desktop": "end",
+          "content_alignment_y_desktop": "center",
+          "align_mobile": "text-center",
+          "content_alignment_x_mobile": "center",
+          "content_alignment_y_mobile": "center",
+          "bundle_color": "system-1"
+        },
+        "children": []
+      },
+      {
+        "property": "slides",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-info",
+          "subtitle": "Mantente abrigado con estilo",
+          "title": "Descubre nuestras sudaderas premium para hombre",
+          "description": "",
+          "content_image_desktop": {
+            "url": "",
+            "alt": ""
+          },
+          "content_image_desktop_size": "90",
+          "content_image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "columns": "content-media",
+          "content_width": 60,
+          "media_type": "image",
+          "image_desktop": {
+            "alt": "",
+            "path": "slide-simple-clothes-02-d.webp"
+          },
+          "image_mobile": {
+            "alt": "",
+            "path": "slide-simple-clothes-02-m.webp"
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center",
+          "video_desktop": "",
+          "video_mobile": "",
+          "image_overlay": 50,
+          "link": "/",
+          "display_link_image": true,
+          "link_text": "Compra sudaderas ahora",
+          "link_external": false,
+          "link_button": true,
+          "link_outline": false,
+          "link_arrow": true,
+          "align_desktop": "text-md-center",
+          "content_alignment_x_desktop": "center",
+          "content_alignment_y_desktop": "center",
+          "align_mobile": "text-center",
+          "content_alignment_x_mobile": "center",
+          "content_alignment_y_mobile": "center",
+          "bundle_color": "system-1"
+        },
+        "children": []
+      },
+      {
+        "property": "slides",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-info",
+          "subtitle": "Abrígate con estilo",
+          "title": "Descubre nuestras increíbles bufandas",
+          "description": "",
+          "content_image_desktop": {
+            "url": "",
+            "alt": ""
+          },
+          "content_image_desktop_size": "90",
+          "content_image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "columns": "content-media",
+          "content_width": 60,
+          "media_type": "image",
+          "image_desktop": {
+            "alt": "",
+            "path": "slide-simple-clothes-03-d.webp"
+          },
+          "image_mobile": {
+            "alt": "",
+            "path": "slide-simple-clothes-03-m.webp"
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center",
+          "video_desktop": "",
+          "video_mobile": "",
+          "image_overlay": 50,
+          "link": "/",
+          "display_link_image": true,
+          "link_text": "Comprar bufandas",
+          "link_external": false,
+          "link_button": true,
+          "link_outline": false,
+          "link_arrow": true,
+          "align_desktop": "text-md-start",
+          "content_alignment_x_desktop": "start",
+          "content_alignment_y_desktop": "center",
+          "align_mobile": "text-center",
+          "content_alignment_x_mobile": "center",
+          "content_alignment_y_mobile": "center",
+          "bundle_color": "system-1"
+        },
+        "children": []
+      }
+    ]
+  },
+  "grid-layout": {
+    "type": "grid-layout",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "featured": "first",
+      "spacing": true,
+      "image_ratio": "square",
+      "image_crop": true,
+      "image_transition": "zoom",
+      "show_titles": true,
+      "title_size": "small",
+      "title_weight": 400,
+      "title_spacing": 0,
+      "title_uppercase": false,
+      "content_alignment_desktop": "text-md-start",
+      "content_alignment_mobile": "text-start",
+      "title_overlap": true,
+      "content_alignment_y": "end",
+      "title_overlay": true,
+      "title_overlay_opacity": 20,
+      "title_bundle_color": "system-1",
+      "heading": true,
+      "heading_subtitle": "Para él",
+      "heading_title": "Comprar para hombre",
+      "heading_description": "",
+      "heading_link": "/",
+      "heading_link_text": "Ver todos los productos",
+      "margin_top": 56,
+      "margin_bottom": 24,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": [
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Blazers",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-01.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Abrigos",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-02.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Sudaderas con capucha",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-03.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Chaquetas",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-04.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Camisas",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-05.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      }
+    ]
+  },
+  "latest-products": {
+    "type": "latest-products",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 10,
+      "width": "default",
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "¡CONSIGUELOS ANTES DE QUE SE AGOTEN!",
+      "heading_title": "Recién Llegados",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más productos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "line-divider": {
+    "type": "line-divider",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "spacing": true,
+      "thickness": 1,
+      "opacity": 20,
+      "margin_top": 16,
+      "margin_bottom": 16,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "grid-layout(2)": {
+    "type": "grid-layout",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "featured": "last",
+      "spacing": true,
+      "image_ratio": "square",
+      "image_crop": true,
+      "image_transition": "zoom",
+      "show_titles": true,
+      "title_size": "small",
+      "title_weight": 400,
+      "title_spacing": 0,
+      "title_uppercase": false,
+      "content_alignment_desktop": "text-md-start",
+      "content_alignment_mobile": "text-start",
+      "title_overlap": true,
+      "content_alignment_y": "end",
+      "title_overlay": true,
+      "title_overlay_opacity": 20,
+      "title_bundle_color": "system-1",
+      "heading": true,
+      "heading_subtitle": "Para ella",
+      "heading_title": "Comprar para mujer",
+      "heading_description": "",
+      "heading_link": "/",
+      "heading_link_text": "Ver todos los productos",
+      "margin_top": 24,
+      "margin_bottom": 24,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": [
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Blazers",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-06.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Sudaderas con capucha",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-07.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Chaquetas",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-08.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Bufandas",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-09.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      },
+      {
+        "property": "blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Camisas",
+          "link": "/",
+          "link_text": "Ver productos",
+          "link_external": false,
+          "link_arrow": true,
+          "image_desktop": {
+            "alt": "",
+            "path": "grid-simple-clothes-10.webp"
+          },
+          "image_mobile": {
+            "url": "",
+            "alt": ""
+          },
+          "content_alignment_x_image_desktop": "center",
+          "content_alignment_y_image_desktop": "center",
+          "content_alignment_x_image_mobile": "center",
+          "content_alignment_y_image_mobile": "center"
+        },
+        "children": []
+      }
+    ]
+  },
+  "featured-products": {
+    "type": "featured-products",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 10,
+      "width": "default",
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "NEUSTROS FAVORITOS",
+      "heading_title": "Productos Destacados",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más productos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "newsletter": {
+    "type": "newsletter",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "title": "Suscríbete a nuestro Newsletter",
+      "description": "Puedes agregar un texto o una descripción para incentivar a los clientes a suscribirse.",
+      "placeholder": "Ingresa tu correo aquí...",
+      "button": "Suscríbete",
+      "disclaimer": "",
+      "image_desktop": {
+        "url": "",
+        "alt": ""
+      },
+      "image_mobile": {
+        "url": "",
+        "alt": ""
+      },
+      "image_overlay": 50,
+      "content_alignment_x_image_desktop": "center",
+      "content_alignment_y_image_desktop": "center",
+      "content_alignment_x_image_mobile": "center",
+      "content_alignment_y_image_mobile": "center",
+      "content_alignment_x": "center",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "trust-bar": {
+    "type": "trust-bar",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "columns_desktop": "4",
+      "columns_mobile": "2",
+      "display": "carousel",
+      "autoplay": false,
+      "autoplay_speed": 3000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": false,
+      "show_arrows_hover": false,
+      "show_dots": false,
+      "content_alignment_x_desktop": "start",
+      "content_alignment_x_mobile": "start",
+      "enable_icons": true,
+      "icon_size": "medium",
+      "card": false,
+      "card_spacing": true,
+      "card_border": true,
+      "card_border_inner": false,
+      "card_border_opacity": 10,
+      "heading": false,
+      "heading_subtitle": "",
+      "heading_title": "Título de la Sección",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más",
+      "margin_top": 32,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": [
+      {
+        "property": "trust-blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-truck",
+          "title": "Envío gratis",
+          "text": "¡Obtén tus productos despachados completamente GRATIS al comprar sobre $50!",
+          "link": null,
+          "link_text": "Leer más",
+          "link_arrow": true,
+          "link_external": false,
+          "bundle_color": "default"
+        },
+        "children": []
+      },
+      {
+        "property": "trust-blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-credit-card",
+          "title": "Pagos seguros y protegidos",
+          "text": "Paga mediante pasarelas certificadas y encriptadas con tarjeta de crédito y transferencia bancaria.",
+          "link": null,
+          "link_text": "Leer más",
+          "link_arrow": true,
+          "link_external": false,
+          "bundle_color": "default"
+        },
+        "children": []
+      },
+      {
+        "property": "trust-blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-storefront",
+          "title": "Abierto 24 horas",
+          "text": "Nuestra tienda está abierta las 24 horas y los 7 días de la semana",
+          "link": null,
+          "link_text": "Leer más",
+          "link_arrow": true,
+          "link_external": false,
+          "bundle_color": "default"
+        },
+        "children": []
+      },
+      {
+        "property": "trust-blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-headset",
+          "title": "¿Tienes preguntas?",
+          "text": "Contamos con un equipo especializado que te atenderá ante cualquier duda o ayuda que necesites.",
+          "link": null,
+          "link_text": "Leer más",
+          "link_arrow": true,
+          "link_external": false,
+          "bundle_color": "default"
+        },
+        "children": []
+      },
+      {
+        "property": "trust-blocks",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "icon": "ph ph-seal-check",
+          "title": "Calidad de productos garantizada",
+          "text": "Todos nuestros productos han sido testeados y certificados con altos estándares de calidad.",
+          "link": null,
+          "link_text": "Leer más",
+          "link_arrow": true,
+          "link_external": false,
+          "bundle_color": "default"
+        },
+        "children": []
+      }
+    ]
+  },
+  "product-template": {
+    "type": "product-template",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "content_alignment_x": "start",
+      "gallery_image_format": true,
+      "gallery_image_dimension": "portrait",
+      "gallery_image_display": "thumb",
+      "gallery_image_size": 719,
+      "gallery_thumbs": true,
+      "gallery_thumbs_position": "bottom",
+      "gallery_zoom": true,
+      "gallery_zoom_size": "1.5",
+      "sticky_product_image": false,
+      "margin_top": 40,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": [
+      {
+        "property": "attributes",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "mobile_first": true,
+          "show_sku": true,
+          "show_sku_text": true,
+          "show_brand": true
+        },
+        "children": []
+      },
+      {
+        "property": "title",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "mobile_first": true,
+          "title_size": false,
+          "title_size_desktop": 32,
+          "title_size_mobile": 24,
+          "uppercase": false
+        },
+        "children": []
+      },
+      {
+        "property": "price",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "mobile_first": false,
+          "display": "horizontal",
+          "show_discount_badge": true,
+          "show_discount_message": true
+        },
+        "children": []
+      },
+      {
+        "property": "reviews-stars",
+        "identifier": "",
+        "visibility": true,
+        "options": {},
+        "children": []
+      },
+      {
+        "property": "stock",
+        "identifier": "",
+        "visibility": true,
+        "options": {},
+        "children": []
+      },
+      {
+        "property": "form",
+        "identifier": "",
+        "visibility": true,
+        "options": {},
+        "children": []
+      },
+      {
+        "property": "wishlist",
+        "identifier": "",
+        "visibility": true,
+        "options": {},
+        "children": []
+      },
+      {
+        "property": "stock-locations",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Encuentra tu tienda preferida",
+          "button_icon": "ph ph-storefront",
+          "button_text": "Mostrar stock de ubicaciones"
+        },
+        "children": []
+      },
+      {
+        "property": "description",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Descripción",
+          "collapse": false,
+          "collapse_threshold": 160
+        },
+        "children": []
+      },
+      {
+        "property": "fields",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Detalles",
+          "display": "table"
+        },
+        "children": []
+      },
+      {
+        "property": "attachments",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Archivos"
+        },
+        "children": []
+      },
+      {
+        "property": "share",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "title": "Compartir este producto",
+          "show_facebook": true,
+          "show_twitter": true,
+          "show_whatsapp": true,
+          "show_pinterest": true,
+          "show_email": false,
+          "show_clipboard": true
+        },
+        "children": []
+      },
+      {
+        "property": "volume-prices",
+        "identifier": "",
+        "visibility": true,
+        "options": {
+          "mobile_first": false,
+          "hide_when_length_one": true,
+          "show_discount_column": true,
+          "hide_buy_1_row": true
+        },
+        "children": []
+      }
+    ]
+  },
+  "bought-together-packs": {
+    "type": "bought-together-packs",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": "4",
+      "display": "single",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Otros clientes compraron estos productos en conjunto",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más productos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "product-reviews": {
+    "type": "product-reviews",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 6,
+      "columns_desktop": "3",
+      "name_filter": "full_name",
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "card": true,
+      "card_spacing": true,
+      "card_border": true,
+      "card_border_opacity": 10,
+      "card_bundle_color": "default",
+      "heading_subtitle": "",
+      "heading_title": "Reseñas de Productos",
+      "heading_description": "",
+      "content_alignment_x": "start",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "system-2",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "recommended-products": {
+    "type": "recommended-products",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 12,
+      "width": "default",
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "También podría interesarte uno de estos",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más productos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "category-heading": {
+    "type": "category-heading",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "description": true,
+      "background_image": false,
+      "background_image_overlay": 50,
+      "margin_top": 32,
+      "margin_bottom": 0,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "template-image": {
+    "type": "template-image",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "grid",
+      "content_alignment_x": "center",
+      "margin_top": 32,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "product-feed": {
+    "type": "product-feed",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 30,
+      "width": "default",
+      "margin_top": 16,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "category-brands-template": {
+    "type": "category-brands-template",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "columns_desktop": "4",
+      "columns_mobile": "2",
+      "spacing": true,
+      "show_image": true,
+      "image_dimension": "square",
+      "image_display": "thumb",
+      "link_button": false,
+      "link_text": "Ir a",
+      "link_text_name": true,
+      "link_outline": false,
+      "link_arrow": true,
+      "align_desktop": "text-md-start",
+      "align_mobile": "text-start",
+      "margin_top": 24,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "category-accordion-template": {
+    "type": "category-accordion-template",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "category-subcategories-template": {
+    "type": "category-subcategories-template",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "default",
+      "limit": 12,
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading_description": true,
+      "heading_link": true,
+      "heading_link_text": "Ver más productos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "template-heading": {
+    "type": "template-heading",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "grid",
+      "content_alignment_x": "center",
+      "show_date": false,
+      "article_block_categories": false,
+      "background_image": false,
+      "background_image_overlay": 50,
+      "margin_top": 32,
+      "margin_bottom": 0,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-body": {
+    "type": "page-body",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "grid",
+      "alignment": "text-start",
+      "content_alignment_x": "center",
+      "margin_top": 32,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "template-heading(2)": {
+    "type": "template-heading",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "medium",
+      "content_alignment_x": "center",
+      "show_date": true,
+      "article_block_categories": true,
+      "background_image": false,
+      "background_image_overlay": 50,
+      "margin_top": 32,
+      "margin_bottom": 0,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-body(2)": {
+    "type": "page-body",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "width": "grid",
+      "alignment": "text-start",
+      "content_alignment_x": "center",
+      "margin_top": 32,
+      "margin_bottom": 32,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "article-pager": {
+    "type": "article-pager",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "image": true,
+      "text": true,
+      "enable_arrows": true,
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "related-articles": {
+    "type": "related-articles",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 6,
+      "width": "default",
+      "columns_desktop": "3",
+      "columns_mobile": "2",
+      "display": "carousel",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Artículos relacionados",
+      "heading_description": "",
+      "heading_link_text": "Ver más artículos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-share": {
+    "type": "page-share",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "title": "Comparte este artículo",
+      "show_facebook": true,
+      "show_twitter": true,
+      "show_whatsapp": true,
+      "show_pinterest": true,
+      "show_email": false,
+      "show_clipboard": true,
+      "content_alignment_x": "center",
+      "margin_top": 32,
+      "margin_bottom": 40,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "newsletter(2)": {
+    "type": "newsletter",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "title": "Suscríbete para recibir <b>nuevas publicaciones</b>",
+      "description": "Ingresa tu correo electrónico y recibe nuestras últimas actualizaciones de publicaciones del blog.",
+      "placeholder": "Ingresa tu correo aquí...",
+      "button": "Suscríbete",
+      "disclaimer": "",
+      "image_desktop": {
+        "url": "",
+        "alt": ""
+      },
+      "image_mobile": {
+        "url": "",
+        "alt": ""
+      },
+      "image_overlay": 50,
+      "content_alignment_x_image_desktop": "center",
+      "content_alignment_y_image_desktop": "center",
+      "content_alignment_x_image_mobile": "center",
+      "content_alignment_y_image_mobile": "center",
+      "content_alignment_x": "center",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "system-1",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-category-template": {
+    "type": "page-category-template",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "limit": 40,
+      "width": "default",
+      "columns_desktop": "3",
+      "columns_mobile": "2",
+      "margin_top": 0,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "handpicked-articles": {
+    "type": "handpicked-articles",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "page_list": [],
+      "width": "default",
+      "columns_desktop": "1",
+      "columns_mobile": "1",
+      "display": "grid",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Artículos seleccionados",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más artículos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-categories": {
+    "type": "page-categories",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "display": "carousel",
+      "columns_desktop": 6,
+      "columns_mobile": "2",
+      "spacing": true,
+      "autoplay": true,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Categorías",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Ver más",
+      "align_desktop": "text-md-start",
+      "align_mobile": "text-start",
+      "title_weight": 500,
+      "title_spacing": 0,
+      "title_uppercase": false,
+      "counter": true,
+      "link_external": false,
+      "link_arrow": false,
+      "ratio": "square",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-category-articles": {
+    "type": "page-category-articles",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "page_category": null,
+      "limit": 3,
+      "width": "default",
+      "columns_desktop": "3",
+      "columns_mobile": "2",
+      "display": "carousel",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "",
+      "heading_description": "",
+      "heading_link_enable": false,
+      "heading_link_text": "Ver mas artículos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-category-articles(2)": {
+    "type": "page-category-articles",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "page_category": null,
+      "limit": 3,
+      "width": "default",
+      "columns_desktop": "3",
+      "columns_mobile": "2",
+      "display": "carousel",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "",
+      "heading_description": "",
+      "heading_link_enable": false,
+      "heading_link_text": "Ver mas artículos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "page-category-articles(3)": {
+    "type": "page-category-articles",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "page_category": null,
+      "limit": 3,
+      "width": "default",
+      "columns_desktop": "3",
+      "columns_mobile": "2",
+      "display": "carousel",
+      "autoplay": false,
+      "autoplay_speed": 4000,
+      "autoplay_continuous": false,
+      "autoplay_speed_mobile": 2000,
+      "show_arrows": true,
+      "show_arrows_hover": false,
+      "show_dots": true,
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "",
+      "heading_description": "",
+      "heading_link_enable": false,
+      "heading_link_text": "Ver mas artículos",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "contact-information": {
+    "type": "contact-information",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Contáctanos",
+      "heading_description": "Aquí puedes encontrar todos los canales disponibles mediante los cuales nos puedes contactar.",
+      "heading_link": null,
+      "heading_link_text": "Leer más",
+      "show_email": false,
+      "email_type": "contact",
+      "show_phone": true,
+      "show_whatsapp": true,
+      "show_address": true,
+      "show_social": true,
+      "content_alignment_x": "center",
+      "titles_uppercase": false,
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "contact-form": {
+    "type": "contact-form",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Mándanos un mensaje",
+      "heading_description": "Llena todos los campos y envía tu mensaje. Te responderemos a la brevedad posible.",
+      "heading_link": null,
+      "heading_link_text": "Leer más",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "contact-map": {
+    "type": "contact-map",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "heading": true,
+      "heading_subtitle": "",
+      "heading_title": "Visítanos",
+      "heading_description": "",
+      "heading_link": null,
+      "heading_link_text": "Leer más",
+      "map_width": "grid",
+      "content_alignment_x_map": "center",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default",
+      "animate": false,
+      "animate_type": "fade-up",
+      "animate_repeat": true,
+      "animate_delay": 50
+    },
+    "children": []
+  },
+  "cart-products": {
+    "type": "cart-products",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "title": "Tus productos",
+      "margin_top": 0,
+      "margin_bottom": 0
+    },
+    "children": []
+  },
+  "cart-cross-selling": {
+    "type": "cart-cross-selling",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "title": "También podría interesarte uno de estos",
+      "margin_top": 0,
+      "margin_bottom": 0
+    },
+    "children": []
+  },
+  "checkout-form": {
+    "type": "checkout-form",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "margin_top": 0,
+      "margin_bottom": 0
+    },
+    "children": []
+  },
+  "customer-heading": {
+    "type": "customer-heading",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "margin_top": 40,
+      "margin_bottom": 24,
+      "bundle_color": "default"
+    },
+    "children": []
+  },
+  "customer-tabs": {
+    "type": "customer-tabs",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "margin_top": 16,
+      "margin_bottom": 40,
+      "bundle_color": "default"
+    },
+    "children": []
+  },
+  "customer-login": {
+    "type": "customer-login",
+    "placement": "middle",
+    "identifier": "",
+    "visibility": true,
+    "options": {
+      "columns": "left",
+      "columns_mobile": false,
+      "register_text": "Al registrarte, podrás agilizar tu proceso de compra. Edita tus datos, añade varias direcciones, revisa y realiza un seguimiento de tus pedidos, y mucho más.",
+      "margin_top": 48,
+      "margin_bottom": 48,
+      "bundle_color": "default"
+    },
+    "children": []
+  }
+}

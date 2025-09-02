@@ -1,0 +1,86 @@
+{% assign image_overlap = false %}
+{% if prod.images.size > 1 and options.pb_image_transition == 'overlap' %}
+  {% assign image_overlap = true %}
+{% endif %}
+
+{% if has_color_options and color_options_position == 'top' %}
+  {% render 'product_block_colors', prod: prod, size_for_color: size_for_color %}
+{% endif %}
+
+{% case options.pb_image_display %}
+  {% when 'resize' %}
+    {% assign img_src_xs = prod.images.first | resize: size_xs %}
+    {% assign img_src_sm = prod.images.first | resize: size_sm %}
+    {% assign img_src_lg = prod.images.first | resize: size_lg %}
+    {% if options.theme_width != '1320px' %}
+      {% assign img_src_xl = prod.images.first | resize: size_xl %}
+    {% endif %}
+    {% if image_overlap and has_color_options == false %}
+      {% assign img_src_xs_hover = prod.images[1] | resize: size_xs %}
+      {% assign img_src_sm_hover = prod.images[1] | resize: size_sm %}
+      {% assign img_src_lg_hover = prod.images[1] | resize: size_lg %}
+      {% if options.theme_width != '1320px' %}
+        {% assign img_src_xl_hover = prod.images[1] | resize: size_xl %}
+      {% endif %}
+    {% endif %}
+  {% when 'thumb' %}
+    {% assign img_src_xs = prod.images.first | thumb: size_xs %}
+    {% assign img_src_sm = prod.images.first | thumb: size_sm %}
+    {% assign img_src_lg = prod.images.first | thumb: size_lg %}
+    {% if options.theme_width != '1320px' %}
+      {% assign img_src_xl = prod.images.first | thumb: size_xl %}
+    {% endif %}
+    {% if image_overlap and has_color_options == false %}
+      {% assign img_src_xs_hover = prod.images[1] | thumb: size_xs %}
+      {% assign img_src_sm_hover = prod.images[1] | thumb: size_sm %}
+      {% assign img_src_lg_hover = prod.images[1] | thumb: size_lg %}
+      {% if options.theme_width != '1320px' %}
+        {% assign img_src_xl_hover = prod.images[1] | thumb: size_xl %}
+      {% endif %}
+    {% endif %}
+{% endcase %}
+
+<div class="product-block__canvas">
+  {% if prod.images.size == 0 %}
+    <picture class="product-block__picture">
+      <div class="product-block__image-placeholder theme-image-placeholder"></div>
+    </picture>
+  {% elsif prod.images.size > 0 %}
+    <picture class="product-block__picture">
+      {% if options.theme_width != '1320px' %}
+        <source media="screen and (min-width: 1200px)" srcset="{{ img_src_xl }}">
+        <source media="screen and (min-width: 576px) and (max-width: 1199px)" srcset="{{ img_src_lg }}">
+      {% else %}
+        <source media="screen and (min-width: 576px)" srcset="{{ img_src_lg }}">
+      {% endif %}
+      <source media="screen and (min-width: 415px) and (max-width: 575px)" srcset="{{ img_src_sm }}">
+      <source media="screen and (max-width: 414px)" srcset="{{ img_src_xs }}">
+      <img
+        src="{{ img_src_lg }}"
+        class="product-block__image"
+        {{ image_width_and_height }}
+        alt="{{ prod.name }}"
+        loading="lazy"
+      >
+    </picture>
+    {% if image_overlap and has_color_options == false %}
+      <picture class="product-block__picture product-block__picture--overlap">
+        {% if options.theme_width != '1320px' %}
+          <source media="screen and (min-width: 1200px)" srcset="{{ img_src_xl_hover }}">
+          <source media="screen and (min-width: 576px) and (max-width: 1199px)" srcset="{{ img_src_lg_hover }}">
+        {% else %}
+          <source media="screen and (min-width: 576px)" srcset="{{ img_src_lg_hover }}">
+        {% endif %}
+        <source media="screen and (min-width: 415px) and (max-width: 575px)" srcset="{{ img_src_sm_hover }}">
+        <source media="screen and (max-width: 414px)" srcset="{{ img_src_xs_hover }}">
+        <img
+          src="{{ img_src_lg_hover }}"
+          class="product-block__image"
+          {{ image_width_and_height }}
+          alt="{{ prod.name }}"
+          loading="lazy"
+        >
+      </picture>
+    {% endif %}
+  {% endif %}
+</div>

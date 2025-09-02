@@ -1,0 +1,194 @@
+msgid "¡CONSIGUELOS ANTES DE QUE SE AGOTEN!"
+msgstr "GET THEM BEFORE THEY'RE GONE!"
+
+msgid "Abierto 24 horas"
+msgstr "Open 24 Hours"
+
+msgid "Abrígate con estilo"
+msgstr "Wrap Up in Style"
+
+msgid "Abrigos"
+msgstr "Coats"
+
+msgid "Afeitado clásico con maquinilla de afeitar - $9"
+msgstr "Classic Razor Shave - $9"
+
+msgid "Afeitado de barba - $8"
+msgstr "Beard Shaping - $8"
+
+msgid "ALGUNOS DE NUESTROS TRABAJOS"
+msgstr "SOME OF OUR WORK"
+
+msgid "Aprovecha descuentos y packs especiales"
+msgstr "Take advantage of discounts and special packs"
+
+msgid "Aprovecha los descuentos"
+msgstr "Take advantage of the discounts"
+
+msgid "Barberos expertos, herramientas profesionales"
+msgstr "Expert barbers, professional tools"
+
+msgid "Bufandas"
+msgstr "Scarfs"
+
+msgid "Camisas"
+msgstr "Shirts"
+
+msgid "Chaquetas"
+msgstr "Jackets"
+
+msgid "Coloración de barba - $11"
+msgstr "Beard Coloring - $11"
+
+msgid "Compra sudaderas ahora"
+msgstr "Shop Hoodies Now"
+
+msgid "Comprar Blazers ahora"
+msgstr "Shop Blazers Now"
+
+msgid "Comprar bufandas"
+msgstr "Shop Scarfs"
+
+msgid "Comprar para hombre"
+msgstr "Shop for Men"
+
+msgid "Comprar para mujer"
+msgstr "Shop for Women"
+
+msgid "Corte de pelo + Diseño de barba - $16"
+msgstr "Haircut + Beard Design - $16"
+
+msgid "Corte de pelo clásico - $10"
+msgstr "Classic Haircut - $10"
+
+msgid "Corte de pelo degradado - $12"
+msgstr "Fade Haircut - $12"
+
+msgid "Corte de pelo moderno combinado con una barba perfectamente delineada."
+msgstr "Modern haircut combined with a perfectly shaped beard."
+
+msgid "Corte tradicional con estilo y precisión. Ideal para quienes valoran los looks atemporales."
+msgstr "Traditional haircut with style and precision. Ideal for those who value timeless looks."
+
+msgid "Dale forma a tu barba con líneas limpias y simetría profesional."
+msgstr "Shape your beard with clean lines and professional symmetry."
+
+msgid "Descubre nuestras increíbles bufandas"
+msgstr "Discover Our Stunning Scarfs"
+
+msgid "Descubre nuestras sudaderas premium para hombre"
+msgstr "Discover Our Premium Men's Hoodies"
+
+msgid "Descubre nuestros elegantes blazers para mujer"
+msgstr "Discover Our Chic Women's Blazers"
+
+msgid "Desde cortes clásicos atemporales hasta los estilos más modernos y atrevidos, cada trabajo lleva nuestra impronta: precisión, carácter y estilo. Esta galería muestra algunos de los looks que hemos creado con dedicación y pasión por el arte de la barbería. Ya sea una barba perfectamente delineada o un degradado impecable, cada imagen refleja lo que mejor sabemos hacer."
+msgstr "From timeless classic cuts to the most modern and daring styles, every job bears our mark: precision, character, and style. This gallery showcases some of the looks we've created with dedication and a passion for the art of barbering. Whether it's a perfectly outlined beard or an impeccable fade, each image reflects what we do best."
+
+msgid "Desvanecimiento limpio y gradual desde el más corto hasta el estilo perfecto para tu look urbano."
+msgstr "Clean, gradual fade from shortest to the perfect style for your urban look."
+
+msgid "Don Fed"
+msgstr "DON FEDE"
+
+msgid "El favorito para barbas prolijas y cortes ejecutivos."
+msgstr "The favorite for neat beards and executive cuts"
+
+msgid "EL LOBO"
+msgstr "THE WOLF"
+
+msgid "Elegancia sin esfuerzo"
+msgstr "Effortless Elegance"
+
+msgid "Elige a tu experto"
+msgstr "Choose your expert"
+
+msgid "Especialista en cortes de pelo tradicionales y afeitados con navaja."
+msgstr "Specialist in traditional haircuts and razor shaves"
+
+msgid "Esta es la descripción, intenta ser breve."
+msgstr "This is the description, try to be brief."
+
+msgid "Experiencia tradicional con toallas calientes y un afeitado apurado. Relajante y preciso."
+msgstr "Traditional experience with hot towels and a close razor shave. Relaxing and precise."
+
+msgid "Experto en fade y diseños urbanos"
+msgstr "Expert in fades and urban designs"
+
+msgid "Fórmulas especializadas para fortalecer el cabello y revitalizar el cuero cabelludo."
+msgstr "Specialized formulas to strengthen hair and revitalize the scalp."
+
+msgid "Ideal para transformar cualquier look."
+msgstr "Ideal for transforming any look"
+
+msgid "Lavado de cabello y masaje - $6"
+msgstr "Hair Wash & Massage - $6"
+
+msgid "Limpieza profunda con masaje relajante. Ideal antes de un corte de pelo."
+msgstr "Deep cleansing with a relaxing massage. Ideal before a haircut."
+
+msgid "Llévate a casa lo mejor para cuidar tu cabello y barba. Seleccionamos cada producto con atención al detalle."
+msgstr "Take home the best to care for your hair and beard. We select each product with attention to detail."
+
+msgid "Mantente abrigado con estilo"
+msgstr "Stay Warm in Style"
+
+msgid "NEUSTROS FAVORITOS"
+msgstr "OUR FAVORITE ONES"
+
+msgid "Nuestra tienda está abierta las 24 horas y los 7 días de la semana"
+msgstr "Our store is open 24 hours and 7 days a week"
+
+msgid "Nuestros especialistas"
+msgstr "Our specialists"
+
+msgid "Nuevas sucursales"
+msgstr "New branches"
+
+msgid "OFERTAS ESPECIALES"
+msgstr "SPECIAL OFFERS"
+
+msgid "Paquetes de productos, servicios con descuento y regalos para quienes saben cuidarse sin gastar de más."
+msgstr "Product bundles, discounted services, and gifts for those who know how to take care of themselves without overspending."
+
+msgid "Para él"
+msgstr "For Him"
+
+msgid "Para ella"
+msgstr "For Her"
+
+msgid "Productos para tu rutina diaria"
+msgstr "Products for your daily routine"
+
+msgid "Promociones exclusivas"
+msgstr "Exclusive promos"
+
+msgid "Renueva tu look con un tono uniforme para tu barba. Natural y duradero."
+msgstr "Refresh your look with an even tone for your beard. Natural and long-lasting."
+
+msgid "Servicios"
+msgstr "Services"
+
+msgid "Sudaderas con capucha"
+msgstr "Hoodies"
+
+msgid "Técnica + Tradición"
+msgstr "Technique + Tradition"
+
+msgid "Tienda"
+msgstr "Store"
+
+msgid "Trabajamos con precisión, pasión y productos de alta calidad. Porque un buen corte de pelo nunca se improvisa."
+msgstr "We work with precision, passion, and high-quality products. Because a good haircut is never improvised."
+
+msgid "Tratamiento anticaída - $13"
+msgstr "Anti-Hair Loss Treatment - $13"
+
+msgid "Un estilo que habla por ti"
+msgstr "Style that speaks for you"
+
+msgid "VEN A VISITARNOS"
+msgstr "COME VISIT US"
+
+msgid "Ver todos los productos"
+msgstr "See all products"

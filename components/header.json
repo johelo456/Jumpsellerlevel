@@ -1,0 +1,421 @@
+{
+  "name": "Header",
+  "icon": "",
+  "help": "For more information about this component and how it works, please visit [this article](/admin/landing?url=support/theme-customization/#header).",
+  "max_usage": 1,
+  "required": true,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [
+    "home",
+    "product",
+    "category",
+    "page",
+    "page_category",
+    "searchresults",
+    "contactpage",
+    "error",
+    "customer__account",
+    "customer__address",
+    "customer__details",
+    "customer__login",
+    "customer__reset_password"
+  ],
+  "options": {
+    "version": {
+      "name": "Header Version",
+      "type": "select",
+      "help": "Choose the version of the 'Header' you would like to use on your theme.",
+      "default": "v1",
+      "options": [
+        {
+          "label": "Classic",
+          "value": "v1"
+        },
+        {
+          "label": "Retail",
+          "value": "v2"
+        },
+        {
+          "label": "Compact",
+          "value": "v3"
+        },
+        {
+          "label": "Prime",
+          "value": "v4"
+        },
+        {
+          "label": "Slim",
+          "value": "v5"
+        },
+        {
+          "label": "Minimal",
+          "value": "v6"
+        }
+      ]
+    },
+    "width": {
+      "name": "Width",
+      "type": "select",
+      "help": "When choosing **Default**, the option defined at **Theme settings > Design > Theme styles > Maximum container width** will be applied.",
+      "default": "default",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Small",
+          "value": "1320px"
+        },
+        {
+          "label": "Medium",
+          "value": "1620px"
+        },
+        {
+          "label": "Large",
+          "value": "1920px"
+        },
+        {
+          "label": "Extra Large",
+          "value": "2220px"
+        },
+        {
+          "label": "Browser width",
+          "value": "100vw"
+        }
+      ]
+    },
+    "fixed": {
+      "name": "Fixed header",
+      "type": "checkbox",
+      "default": true
+    },
+    "overlap": {
+      "name": "Enable overlap",
+      "type": "checkbox",
+      "help": "This is only displayed on tablets and desktop devices.",
+      "default": false,
+      "visible_if": "{{ block.options.fixed }}"
+    },
+    "overlap_opacity": {
+      "name": "Transparency when overlapped",
+      "type": "slider",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "visible_if": "{{ block.options.fixed and block.options.overlap }}"
+    },
+    "floating": {
+      "name": "Enable Floating style",
+      "type": "checkbox",
+      "help": "This is only displayed on tablets and desktop devices.",
+      "default": false,
+      "visible_if": "{{ block.options.fixed }}"
+    },
+    "floating_shadow": {
+      "name": "Floating shadow opacity",
+      "type": "slider",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "visible_if": "{{ block.options.fixed and block.options.floating }}"
+    },
+    "floating_toolbar": {
+      "name": "Floating toolbar",
+      "type": "checkbox",
+      "help": "Allows to display the cart, search and custommer buttons in a floating toolbar.",
+      "default": false
+    },
+    "floating_toolbar_position": {
+      "name": "Floating toolbar position",
+      "type": "select",
+      "default": "right",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ block.options.floating_toolbar }}"
+    },
+    "group_logo": {
+      "name": "Logo options",
+      "type": "heading",
+      "default": false
+    },
+    "logo": {
+      "name": "Logo",
+      "type": "image"
+    },
+    "logo_mobile": {
+      "name": "Logo (mobile)",
+      "type": "image",
+      "visible_if": "{{ block.options.logo.url != blank }}"
+    },
+    "logo_height": {
+      "name": "Logo height (desktop)",
+      "type": "slider",
+      "default": 50,
+      "min": 10,
+      "max": 120,
+      "step": 1,
+      "unit": "px"
+    },
+    "logo_height_mobile": {
+      "name": "Logo height (mobile)",
+      "type": "slider",
+      "default": 40,
+      "min": 10,
+      "max": 120,
+      "step": 1,
+      "unit": "px"
+    },
+    "group_categories": {
+      "name": "Categories menu",
+      "type": "heading",
+      "default": false
+    },
+    "categories": {
+      "name": "Show Categories menu",
+      "type": "checkbox",
+      "help": "Allows to display a secondary menu that displays items from the 'Categories Menu', within the Navigation settings.",
+      "default": false
+    },
+    "categories_display": {
+      "name": "Categories menu display",
+      "type": "select",
+      "help": "Allows to choose in which devices the menu will be displayed.",
+      "default": "both",
+      "options": [
+        {
+          "label": "Both desktop and mobile",
+          "value": "both"
+        },
+        {
+          "label": "Only on desktop",
+          "value": "desktop"
+        },
+        {
+          "label": "Only on mobile",
+          "value": "mobile"
+        }
+      ],
+      "visible_if": "{{ block.options.categories }}"
+    },
+    "categories_title": {
+      "name": "Categories menu title",
+      "type": "input",
+      "default": "Categories",
+      "visible_if": "{{ block.options.categories }}"
+    },
+    "categories_icon": {
+      "name": "Categories menu icon",
+      "type": "ph_icon",
+      "help": "Allows to choose an icon for the menu item.",
+      "default": "ph ph-squares-four",
+      "visible_if": "{{ block.options.categories }}"
+    },
+    "group_menu": {
+      "name": "Menu options",
+      "type": "heading",
+      "default": false
+    },
+    "menu_font_size_desktop": {
+      "name": "Desktop menu items size",
+      "type": "slider",
+      "default": 14,
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ 'v1 v2 v5' contains block.options.version }}"
+    },
+    "menu_font_size_mobile": {
+      "name": "Mobile menu items size",
+      "type": "slider",
+      "default": 16,
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px"
+    },
+    "menu_uppercase": {
+      "name": "First level menu items in all caps",
+      "type": "checkbox",
+      "default": false
+    },
+    "menu_weight": {
+      "name": "Menu items font weight",
+      "type": "slider",
+      "help": "Allows to define the weight of the Header menu items.",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "unit": ""
+    },
+    "menu_buttons": {
+      "name": "Show Menu items as buttons",
+      "type": "checkbox",
+      "help": "The first level menu items will be displayed as buttons, on Desktop devices.",
+      "default": false,
+      "visible_if": "{{ block.options.version == 'v1' or block.options.version == 'v2' or block.options.version == 'v5' }}"
+    },
+    "menu_buttons_type": {
+      "name": "Buttons style",
+      "type": "select",
+      "default": "secondary",
+      "options": [
+        {
+          "label": "Main",
+          "value": "main"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        }
+      ],
+      "visible_if": "{{ 'v1 v2 v5' contains block.options.version and block.options.menu_buttons }}"
+    },
+    "group_items": {
+      "name": "Header items options",
+      "type": "heading",
+      "default": false
+    },
+    "items_font_size_desktop": {
+      "name": "Header items (desktop)",
+      "type": "slider",
+      "default": 14,
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px"
+    },
+    "items_font_size_mobile": {
+      "name": "Header items (mobile)",
+      "type": "slider",
+      "default": 16,
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px"
+    },
+    "items_border": {
+      "name": "Show Header items border",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.version == 'v4' or block.options.version == 'v5' or block.options.version == 'v6' }}"
+    },
+    "items_uppercase": {
+      "name": "Show Header items in all caps",
+      "type": "checkbox",
+      "default": false
+    },
+    "items_buttons": {
+      "name": "Show Header items as buttons",
+      "type": "checkbox",
+      "help": "The Header items will be displayed as buttons, on Desktop devices.",
+      "default": false
+    },
+    "items_buttons_type": {
+      "name": "Buttons style",
+      "type": "select",
+      "default": "main",
+      "options": [
+        {
+          "label": "Main",
+          "value": "main"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        }
+      ],
+      "visible_if": "{{ block.options.items_buttons }}"
+    },
+    "items_weight": {
+      "name": "Header items font weight",
+      "type": "slider",
+      "help": "Allows to define the weight of all the visible items in the Header.",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "unit": ""
+    },
+    "group_appearance": {
+      "name": "Appearance",
+      "type": "heading",
+      "default": false
+    },
+    "border": {
+      "name": "Show bottom border",
+      "type": "checkbox",
+      "help": "Allows to display a border at the bottom of the Header to create a division with the content below.",
+      "default": false
+    },
+    "actions_position": {
+      "name": "Header actions display",
+      "type": "select",
+      "help": "Select the position where the Languages and Currencies dropdown menus will appear. Note: These dropdown menus will only be displayed if more than one language or currency is available.",
+      "default": "logo-area",
+      "options": [
+        {
+          "label": "Logo area",
+          "value": "logo-area"
+        },
+        {
+          "label": "Top bar",
+          "value": "top-bar"
+        }
+      ]
+    },
+    "show_social": {
+      "name": "Show social networks links",
+      "type": "checkbox",
+      "help": "Allows to define if social networks links will be displayed or not.",
+      "default": false
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "default",
+      "pack": "color"
+    }
+  },
+  "traits": [
+    {
+      "type": "menu_links",
+      "menus": [
+        "main",
+        "category"
+      ]
+    }
+  ],
+  "mode": "subcomponents",
+  "properties": {
+    "top-bar": {
+      "type": "top-bar",
+      "multiple": false
+    },
+    "header-menu": {
+      "type": "header-menu",
+      "multiple": false
+    }
+  },
+  "presets": [
+    {
+      "name": "Header",
+      "category": "Core"
+    }
+  ]
+}

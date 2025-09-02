@@ -1,0 +1,126 @@
+{% assign data_spacing = component.options.spacing %}
+{% if options.theme_spacing == 'none' %}
+  {% assign data_spacing = false %}
+{% endif %}
+
+{% case component.options.image_dimension %}
+  {% when 'landscape' %}
+    {% if options.theme_width == '1320px' %}
+      {% assign image_width_and_height = 'width="306" height="172"' %}
+    {% else %}
+      {% assign size_xl = '576x324' %}
+      {% assign image_width_and_height = 'width="576" height="324"' %}
+    {% endif %}
+    {% assign size_lg = '306x172' %}
+    {% if component.options.columns_mobile == 1 %}{% assign size_sm = '527x296' %}{% elsif component.options.columns_mobile == 2 %}{% assign size_sm = '251x141' %}{% endif %}
+    {% assign size_xs = '366x205' %}
+  {% when 'portrait' %}
+    {% if options.theme_width == '1320px' %}
+      {% assign image_width_and_height = 'width="306" height="407"' %}
+    {% else %}
+      {% assign size_xl = '576x768' %}
+      {% assign image_width_and_height = 'width="576" height="768"' %}
+    {% endif %}
+    {% assign size_lg = '306x407' %}
+    {% if component.options.columns_mobile == 1 %}{% assign size_sm = '527x702' %}{% elsif component.options.columns_mobile == 2 %}{% assign size_sm = '251x335' %}{% endif %}
+    {% assign size_xs = '366x487' %}
+  {% when 'rectangular' %}
+    {% if options.theme_width == '1320px' %}
+      {% assign image_width_and_height = 'width="306" height="230"' %}
+    {% else %}
+      {% assign size_xl = '576x432' %}
+      {% assign image_width_and_height = 'width="576" height="432"' %}
+    {% endif %}
+    {% assign size_lg = '306x230' %}
+    {% if component.options.columns_mobile == 1 %}{% assign size_sm = '527x395' %}{% elsif component.options.columns_mobile == 2 %}{% assign size_sm = '251x188' %}{% endif %}
+    {% assign size_xs = '366x275' %}
+  {% when 'square' %}
+    {% if options.theme_width == '1320px' %}
+      {% assign image_width_and_height = 'width="306" height="306"' %}
+    {% else %}
+      {% assign size_xl = '576x576' %}
+      {% assign image_width_and_height = 'width="576" height="576"' %}
+    {% endif %}
+    {% assign size_lg = '306x306' %}
+    {% if component.options.columns_mobile == 1 %}{% assign size_sm = '527x527' %}{% elsif component.options.columns_mobile == 2 %}{% assign size_sm = '251x251' %}{% endif %}
+    {% assign size_xs = '366x366' %}
+{% endcase %}
+
+{% assign link = logo.options.link %}
+{% capture link_text_default %}{% t "See more" %}{% endcapture %}
+{% assign link_text = logo.options.link_text | default: link_text_default %}
+{% assign link_image = link.image %}
+{% assign link_image_display = logo.options.display_link_image %}
+{% assign link_image_alt = link_text | escape %}
+
+{% if logo.options.image.url != blank %}
+  {% assign logo_image = logo.options.image.url %}
+  {% assign logo_image_alt = logo.options.image.alt | escape %}
+{% elsif link != blank and link_image_display and link_image %}
+  {% assign logo_image = link_image.url %}
+  {% assign logo_image_alt = link_image_alt %}
+{% endif %}
+
+{% case component.options.image_display %}
+  {% when 'resize' %}
+    {% assign img_src_xs = logo_image | resize: size_xs %}
+    {% assign img_src_sm = logo_image | resize: size_sm %}
+    {% assign img_src_lg = logo_image | resize: size_lg %}
+    {% if options.theme_width != '1320px' %}
+      {% assign img_src_xl = logo_image | resize: size_xl %}
+    {% endif %}
+  {% when 'thumb' %}
+    {% assign img_src_xs = logo_image | thumb: size_xs %}
+    {% assign img_src_sm = logo_image | thumb: size_sm %}
+    {% assign img_src_lg = logo_image | thumb: size_lg %}
+    {% if options.theme_width != '1320px' %}
+      {% assign img_src_xl = logo_image | thumb: size_xl %}
+    {% endif %}
+{% endcase %}
+
+<div
+  class="theme-block logo-block{% if display_option == 'carousel' %} swiper-slide{% endif %}"
+  data-columns-desktop="{{ columns_desktop }}"
+  data-columns-mobile="{{ columns_mobile }}"
+  data-spacing="{{ data_spacing }}"
+  {% if options.theme_animate %}
+    data-aos-once="{% if component.options.animate %}{{ component.options.animate_repeat }}{% else %}{{ options.theme_animate_repeat }}{% endif %}"
+    data-aos="{% if component.options.animate %}{{ component.options.animate_type }}{% else %}{{ options.theme_animate_type }}{% endif %}"
+    data-aos-delay="{% if component.options.animate %}{{ component.options.animate_delay | times: block_index }}{% else %}{{ options.theme_animate_delay | times: block_index }}{% endif %}"
+  {% endif %}
+  {{ logo.attributes }}
+>
+  <div class="w-100 h-auto d-block position-relative">
+    {% render 'theme_hover_link', link: link, link_text: link_text, link_external: logo.options.link_external %}
+
+    {% if logo_image != blank %}
+      {% if component.options.image_format %}
+        <picture>
+          {% if options.theme_width == '1320px' %}
+            <source media="screen and (min-width: 576px)" srcset="{{ img_src_lg }}">
+          {% else %}
+            <source media="screen and (min-width: 1200px)" srcset="{{ img_src_xl }}">
+            <source media="screen and (min-width: 576px) and (max-width: 1199px)" srcset="{{ img_src_lg }}">
+          {% endif %}
+          <source media="screen and (min-width: 415px) and (max-width: 575px)" srcset="{{ img_src_sm }}">
+          <source media="screen and (max-width: 414px)" srcset="{{ img_src_xs }}">
+          <img
+            src="{{ img_src_lg }}"
+            {{ image_width_and_height }}
+            alt="{{ logo_image_alt }}"
+            loading="lazy"
+          >
+        </picture>
+      {% else %}
+        <img
+          src="{{ logo_image }}"
+          alt="{{ logo_image_alt }}"
+          {{ logo_image.attributes.width_and_height }}
+          loading="lazy"
+        >
+      {% endif %}
+    {% else %}
+      <div class="aspect-ratio-{{ component.options.image_dimension }} theme-image-placeholder"></div>
+    {% endif %}
+  </div>
+</div>

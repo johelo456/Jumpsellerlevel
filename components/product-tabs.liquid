@@ -1,0 +1,76 @@
+{% assign section_id = 'theme-section-' | append: component.id %}
+
+{% case component.options.width %}
+  {% when 'full' %}
+    {% assign column_width = 'col-md-12' %}
+  {% when 'large' %}
+    {% assign column_width = 'col-md-10' %}
+  {% when 'medium' %}
+    {% assign column_width = 'col-md-8' %}
+  {% when 'small' %}
+    {% assign column_width = 'col-md-6' %}
+{% endcase %}
+
+<style>
+  #{{ section_id }} {
+    --theme-max-width: {{ options.theme_width }};
+    --section-margin-top: {{ component.options.margin_top }}px;
+    --section-margin-bottom: {{ component.options.margin_bottom }}px;
+  }
+</style>
+{% if product.description != blank or product.product_fields != blank or product.attachments != blank %}
+  <theme-tabs
+    data-id="{{ component.id }}"
+  >
+    <section
+      id="{{ section_id }}"
+      class="container-fluid theme-section"
+      data-bundle-color="{{ component.options.bundle_color }}"
+      {% if options.theme_animate %}
+        data-aos-once="{% if component.options.animate %}{{ component.options.animate_repeat }}{% else %}{{ options.theme_animate_repeat }}{% endif %}"
+        data-aos="{% if component.options.animate %}{{ component.options.animate_type }}{% else %}{{ options.theme_animate_type }}{% endif %}"
+        data-aos-delay="{% if component.options.animate %}{{ component.options.animate_delay }}{% else %}{{ options.theme_animate_delay }}{% endif %}"
+      {% endif %}
+      {{ component.attributes }}
+    >
+      <div class="container container--adjust theme-section__container">
+        <div class="row justify-content-{{ component.options.content_alignment_x }}">
+          <div class="col-12 {{ column_width }}">
+            <div class="theme-tabs">
+              {% for child in component.children %}
+                {% capture tab_content %}
+                  {% case child.property %}
+                    {% when 'description' %}
+                      {% if product.description != blank %}
+                        {% render 'components/product-description', product-description: child, prod: product %}
+                      {% endif %}
+                    {% when 'fields' %}
+                      {% if product.product_fields != blank %}
+                        {% render 'components/product-fields', product-fields: child, prod: product %}
+                      {% endif %}
+                    {% when 'attachments' %}
+                      {% if product.attachments != blank %}
+                        {% render 'components/product-attachments', product-attachments: child, prod: product %}
+                      {% endif %}
+                  {% endcase %}
+                {% endcapture %}
+                <details
+                  class="theme-tabs__item"
+                  id="{{ child.id }}"
+                  name="tab-{{ component.id }}"
+                >
+                  <summary class="theme-tabs__tab button button--style button--main button--bordered" {{ child.attributes.textfield.title }}>{{ child.options.title }}</summary>
+                  <div class="theme-tabs__content">
+                    <div class="row theme-section__content">
+                      {{ tab_content }}
+                    </div>
+                  </div>
+                </details>
+              {% endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </theme-tabs>
+{% endif %}

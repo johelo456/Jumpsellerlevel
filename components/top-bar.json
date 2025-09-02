@@ -1,0 +1,79 @@
+{
+  "name": "Top bar",
+  "icon": "rectangle-vertical-history",
+  "help": "For more information about this component and how it works, please visit [this article](/admin/landing?url=support/theme-customization/#top-bar).",
+  "max_usage": 1,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [],
+  "options": {
+    "width": {
+      "name": "Width",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        {
+          "label": "Header width",
+          "value": "grid"
+        },
+        {
+          "label": "Browser width",
+          "value": "100vw"
+        }
+      ]
+    },
+    "fixed": {
+      "name": "Fix Top bar",
+      "type": "checkbox",
+      "default": true
+    },
+    "autoplay": {
+      "name": "Enable Autoplay",
+      "type": "checkbox",
+      "help": "If enabled, slides will change automatically.",
+      "default": true
+    },
+    "autoplay_speed": {
+      "name": "Autoplay speed",
+      "type": "slider",
+      "help": "Allows to define the time interval at which slides change.",
+      "default": 3000,
+      "min": 1000,
+      "max": 10000,
+      "step": 1000,
+      "unit": "ms",
+      "visible_if": "{{ block.options.autoplay }}"
+    },
+    "autoplay_continuous": {
+      "name": "Enable continuous autoplay",
+      "type": "checkbox",
+      "help": "If enabled, the autoplay transition will be in a continuous loop without stopping. If enabled, the pager and navigation arrows will be hidden.",
+      "default": false,
+      "visible_if": "{{ block.options.autoplay }}"
+    },
+    "autoplay_speed_mobile": {
+      "name": "Autoplay speed for mobile",
+      "type": "slider",
+      "default": 2000,
+      "min": 1000,
+      "max": 5000,
+      "step": 1000,
+      "unit": "ms",
+      "visible_if": "{{ block.options.autoplay and block.options.autoplay_continuous }}"
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "system-1",
+      "pack": "color"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {
+    "top-bar-slides": {
+      "type": "top-bar-slide",
+      "multiple": true
+    }
+  }
+}

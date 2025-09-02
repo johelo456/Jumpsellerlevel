@@ -1,0 +1,23 @@
+{% assign image_desktop = simple-slide.options.image_desktop.url %}
+{% assign image_desktop_alt = simple-slide.options.image_desktop.alt | default: simple-slide.options.image_mobile.alt | default: component.options.title | default: store.name | escape %}
+{% assign image_desktop_width_and_height = simple-slide.options.image_desktop.attributes.width_and_height %}
+{% assign image_mobile = simple-slide.options.image_mobile.url %}
+{% assign image_class = 'theme-section__image simple-slide__image' %}
+
+{% capture slide_image %}
+  {% if image_desktop != blank and image_mobile != blank %}
+    <picture class="theme-section__picture">
+      <source media="screen and (min-width: 576px)" srcset="{{ image_desktop }}">
+      <source media="screen and (max-width: 575px)" srcset="{{ image_mobile }}">
+      <img class="{{ image_class }}" src="{{ image_desktop }}" alt="{{ image_desktop_alt }}" {{ image_desktop_width_and_height }} loading="lazy">
+    </picture>
+  {% elsif image_desktop != blank %}
+    <img class="{{ image_class }}" src="{{ image_desktop }}" alt="{{ image_desktop_alt }}" {{ image_desktop_width_and_height }} loading="lazy">
+  {% else %}
+    <div class="theme-image-placeholder theme-image-placeholder--landscape"></div>
+  {% endif %}
+{% endcapture %}
+
+<div class="simple-slide swiper-slide" {{ simple-slide.attributes }}>
+  {{ slide_image }}
+</div>

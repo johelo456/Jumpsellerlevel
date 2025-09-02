@@ -1,0 +1,426 @@
+{
+  "name": "Slide",
+  "icon": "image",
+  "max_usage": null,
+  "required": false,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [],
+  "options": {
+    "group_content": {
+      "name": "Content options",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "icon": {
+      "name": "Icon",
+      "type": "ph_icon",
+      "help": "Choose an icon to display.",
+      "default": "ph ph-info",
+      "visible_if": "{{ component.options.show_content and component.options.show_icon }}"
+    },
+    "subtitle": {
+      "name": "Subtitle",
+      "type": "input",
+      "default": "",
+      "placeholder": "Add a subtitle to your slide",
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "title": {
+      "name": "Title",
+      "type": "input",
+      "default": "Slide title",
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "description": {
+      "name": "Description",
+      "type": "text",
+      "default": "",
+      "placeholder": "Add a description for this slide",
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_image_desktop": {
+      "name": "Content image",
+      "type": "image",
+      "help": "This image will be displayed next to the text content.",
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_image_desktop_size": {
+      "name": "Content image (desktop) size",
+      "type": "select",
+      "default": "90",
+      "options": [
+        {
+          "label": "Small",
+          "value": "80"
+        },
+        {
+          "label": "Medium",
+          "value": "90"
+        },
+        {
+          "label": "Large",
+          "value": "100"
+        }
+      ],
+      "visible_if": "{{ block.options.content_image_desktop.url != blank }}"
+    },
+    "content_image_mobile": {
+      "name": "Content image (mobile)",
+      "type": "image",
+      "visible_if": "{{ block.options.content_image_desktop.url != blank }}"
+    },
+    "columns": {
+      "name": "Columns order",
+      "type": "select",
+      "help": "Allows to define the order of the Media and Content columns.",
+      "default": "content-media",
+      "options": [
+        {
+          "label": "Content / Media",
+          "value": "content-media"
+        },
+        {
+          "label": "Media / Content",
+          "value": "media-content"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_width": {
+      "name": "Maximum content width on desktop",
+      "type": "slider",
+      "default": 60,
+      "min": 40,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "group_background": {
+      "name": "Background options",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "media_type": {
+      "name": "Background media type",
+      "type": "select",
+      "default": "image",
+      "options": [
+        {
+          "label": "Image",
+          "value": "image"
+        },
+        {
+          "label": "Video",
+          "value": "video"
+        }
+      ]
+    },
+    "image_desktop": {
+      "name": "Image",
+      "type": "image",
+      "visible_if": "{{ block.options.media_type == 'image' }}"
+    },
+    "image_mobile": {
+      "name": "Image (mobile)",
+      "type": "image",
+      "help": "This image will be displayed only on mobile devices.",
+      "visible_if": "{{ block.options.image_desktop.url != blank and block.options.media_type == 'image' }}"
+    },
+    "content_alignment_x_image_desktop": {
+      "name": "Desktop Horizontal image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content and block.options.media_type == 'image' and block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_y_image_desktop": {
+      "name": "Desktop Vertical image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "top"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "bottom"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content and block.options.media_type == 'image' and block.options.image_desktop.url != blank }}"
+    },
+    "content_alignment_x_image_mobile": {
+      "name": "Mobile Horizontal image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content and block.options.media_type == 'image' and block.options.image_desktop.url != blank and block.options.image_mobile.url != blank }}"
+    },
+    "content_alignment_y_image_mobile": {
+      "name": "Mobile Vertical image position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "top"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "bottom"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content and block.options.media_type == 'image' and block.options.image_desktop.url != blank and block.options.image_mobile.url != blank }}"
+    },
+    "video_desktop": {
+      "name": "Background video source",
+      "type": "input",
+      "help": "Enter a URL to a video file or a YouTube link to display it on desktop.",
+      "default": "",
+      "visible_if": "{{ block.options.media_type == 'video' }}"
+    },
+    "video_mobile": {
+      "name": "Background video (mobile)",
+      "type": "input",
+      "help": "Enter a URL to a video file or a YouTube link to display it only on mobile.",
+      "default": "",
+      "visible_if": "{{ block.options.media_type == 'video' and block.options.video_desktop != blank }}"
+    },
+    "image_overlay": {
+      "name": "Media overlay",
+      "type": "slider",
+      "default": 50,
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "",
+      "visible_if": "{{ block.options.image_desktop.url != blank or block.options.video_desktop != blank and component.options.show_content }}"
+    },
+    "group_link": {
+      "name": "Link options",
+      "type": "heading",
+      "default": false
+    },
+    "link": {
+      "name": "Link",
+      "type": "link",
+      "default": "/"
+    },
+    "display_link_image": {
+      "name": "Display link image",
+      "type": "checkbox",
+      "help": "Allows to display the image of the selected link (for products, categories and pages), if it has been added through the administration panel.",
+      "default": true,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_text": {
+      "name": "Link text",
+      "type": "input",
+      "default": "Read more",
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_external": {
+      "name": "Enable as external link",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.link != blank }}"
+    },
+    "link_button": {
+      "name": "Show link as button",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ component.options.show_content and block.options.link != blank }}"
+    },
+    "link_outline": {
+      "name": "Apply outline button style",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ component.options.show_content and block.options.link != blank }}"
+    },
+    "link_arrow": {
+      "name": "Show arrow in button",
+      "type": "checkbox",
+      "default": true,
+      "visible_if": "{{ component.options.show_content and block.options.link != blank }}"
+    },
+    "heading_desktop": {
+      "name": "Desktop",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "align_desktop": {
+      "name": "Alignment",
+      "type": "select",
+      "default": "text-md-center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "text-md-start"
+        },
+        {
+          "label": "Center",
+          "value": "text-md-center"
+        },
+        {
+          "label": "Right",
+          "value": "text-md-end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_alignment_x_desktop": {
+      "name": "Horizontal position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_alignment_y_desktop": {
+      "name": "Vertical position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "heading_mobile": {
+      "name": "Mobile",
+      "type": "heading",
+      "default": false,
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "align_mobile": {
+      "name": "Alignment",
+      "type": "select",
+      "default": "text-center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "text-start"
+        },
+        {
+          "label": "Center",
+          "value": "text-center"
+        },
+        {
+          "label": "Right",
+          "value": "text-end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_alignment_x_mobile": {
+      "name": "Horizontal position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "content_alignment_y_mobile": {
+      "name": "Vertical position",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Top",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Bottom",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ component.options.show_content }}"
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "system-1",
+      "pack": "color",
+      "visible_if": "{{ component.options.show_content }}"
+    }
+  },
+  "mode": "subcomponents",
+  "properties": {}
+}

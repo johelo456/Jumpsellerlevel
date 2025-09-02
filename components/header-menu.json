@@ -1,0 +1,159 @@
+{
+  "name": "Menu",
+  "icon": "bars",
+  "help": "For more information about this component and how it works, please visit [this article](/admin/landing?url=support/theme-customization/#desktop-menu).",
+  "max_usage": 1,
+  "required": true,
+  "tag": "div",
+  "classes": "",
+  "templates_in": [],
+  "options": {
+    "group_layout": {
+      "name": "Layout options",
+      "type": "heading",
+      "default": false
+    },
+    "width": {
+      "name": "Width",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        {
+          "label": "Header width",
+          "value": "grid"
+        },
+        {
+          "label": "Full width",
+          "value": "full"
+        }
+      ]
+    },
+    "border": {
+      "name": "Show top border",
+      "type": "checkbox",
+      "help": "Allows to display a border at the top to create a division with the content above.",
+      "default": true
+    },
+    "spacing": {
+      "name": "Remove left and right spacing",
+      "type": "checkbox",
+      "default": false,
+      "visible_if": "{{ block.options.border }}"
+    },
+    "content_alignment_x": {
+      "name": "Menu alignment",
+      "type": "select",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "start"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "end"
+        }
+      ],
+      "visible_if": "{{ 'v1 v2 v5' contains component.options.version }}"
+    },
+    "custom_bundle_color": {
+      "name": "Customize menu colors",
+      "type": "checkbox",
+      "help": "If enabled, the menu colors will be overwritten with this color pack.",
+      "default": false
+    },
+    "bundle_color": {
+      "name": "Content colors",
+      "type": "bundle",
+      "default": "system-2",
+      "pack": "color",
+      "visible_if": "{{ block.options.custom_bundle_color }}"
+    },
+    "group_submenus": {
+      "name": "Submenus options",
+      "type": "heading",
+      "default": false
+    },
+    "event": {
+      "name": "Submenus open event",
+      "type": "select",
+      "help": "Allows to define the mouse event that will open Submenus.",
+      "default": "hover",
+      "options": [
+        {
+          "label": "On click",
+          "value": "click"
+        },
+        {
+          "label": "On hover",
+          "value": "hover"
+        }
+      ]
+    },
+    "submenu": {
+      "name": "Submenus style",
+      "type": "select",
+      "default": "flyout",
+      "options": [
+        {
+          "label": "Flyout",
+          "value": "flyout"
+        },
+        {
+          "label": "Mega menu",
+          "value": "megamenu"
+        }
+      ]
+    },
+    "submenu_image": {
+      "name": "Submenu image",
+      "type": "checkbox",
+      "help": "If enabled, the Mega menu will display the second level item image if it's available.",
+      "default": false
+    },
+    "submenu_image_ratio": {
+      "name": "Image ratio",
+      "type": "select",
+      "default": "square",
+      "options": [
+        {
+          "label": "Landscape",
+          "value": "landscape"
+        },
+        {
+          "label": "Portrait",
+          "value": "portrait"
+        },
+        {
+          "label": "Rectangular",
+          "value": "rectangular"
+        },
+        {
+          "label": "Square",
+          "value": "square"
+        }
+      ],
+      "visible_if": "{{ block.options.submenu_image }}"
+    },
+    "submenu_view_all": {
+      "name": "Show 'View all' link",
+      "type": "checkbox",
+      "help": "Allows to show a link that takes to the main level of each navigation item.",
+      "default": true
+    }
+  },
+  "traits": [
+    {
+      "type": "menu_links",
+      "menus": [
+        "main"
+      ]
+    }
+  ],
+  "mode": "subcomponents",
+  "properties": {}
+}
